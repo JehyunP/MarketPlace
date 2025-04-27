@@ -1,7 +1,7 @@
 # /*
- * Created by Andreas Paraskevopoulos on 2025.4.26
- * Copyright © 2025 Osman Balci. All rights reserved.
- */ ------------------------------------------------
+# * Created by Andreas Paraskevopoulos on 2025.4.26
+# * Copyright © 2025 Osman Balci. All rights reserved.
+# */ ------------------------------------------------
 # SQL script to create the tables in the 
 # MarketPlace Database (MarketPlaceDB)
 # Created by Andreas Paraskevopoulos for the MarketPlace app
