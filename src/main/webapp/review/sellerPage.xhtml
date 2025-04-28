@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Osman Balci on 2025.2.20
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:c="jakarta.tags.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<!-- This page is constructed based on the siteTemplate -->
+<ui:composition template="/template/siteTemplate.xhtml">
+
+    <ui:define name="title">
+        <!-- Set the page title -->
+        <h:outputText value="Seller's Profile"/>
+    </ui:define>
+
+    <!-- Create the content for this page below -->
+    <ui:define name="editableContent">
+        <c:if test="#{userController.userIsSignedIn() == true}">
+            <h:form id="SellerProfileForm">
+
+                <!--
+                **********************
+                *   User's Profile   *
+                **********************
+                -->
+                <div align="center">
+                    <h1> #{userController.selectProfile.firstName}&nbsp;#{userController.selectProfile.lastName}'s Profile </h1>
+                    <!--
+                    USER'S PROFILE PHOTO: Display the user's account profile photo in a circle.
+                    The cache="false" option enables immediate display of a newly uploaded photo without using cache.
+                    -->
+                    <p:graphicImage cache="false" styleClass="profilePhoto" value="#{userController.sellerPhoto()}"/>
+                    <br/><br/>
+                    <table border="1" align="center" cellpadding="5" cellspacing="0">
+                        <tbody>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="First Name:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.firstName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="City:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.city}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="State:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.stateName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Zip Code"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.zipcode}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Email:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.email}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Username:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.selectProfile.username}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="Average Reviews:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{reviewController.averageRating}"/>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <h:outputText class="titleSmall" value="Reviews"/>
+                    <br/><br/>
+                    <!--> List of Reviews -->
+
+                    <p:accordionPanel id="accordion"
+                                      widgetVar="reviewsAcc"
+                                      value="#{reviewController.listOfReviews}"
+                                      var="review"
+                                      scrollIntoView="center"
+                                      style="width: 60%">
+                        <p:tab title="#{reviewController.tabHeader(review)}">
+                            #{review.description}
+                        </p:tab>
+                    </p:accordionPanel>
+
+                </div>
+            </h:form>
+            <h:outputScript target="body">
+                $(function(){
+                    // PF('reviewsAcc').jq is the jQuery root of your accordion
+                    PF('reviewsAcc').jq
+                        .find('.ui-accordion-header')
+                        .each(function(){
+                            var escaped = $(this).text();
+                            $(this).html(escaped);
+                    });
+                });
+            </h:outputScript>
+        </c:if>
+        <c:if test="#{userController.userIsSignedIn() == false}">
+            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+        </c:if>
+    </ui:define>
+</ui:composition>
+</html>

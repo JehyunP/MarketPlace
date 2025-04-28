@@ -61,7 +61,7 @@ public class UserController implements Serializable {
     private String cellPhoneCarrier = "";
 
     private User selected;
-
+    private User selectProfile;
     /*
     The @EJB annotation directs the EJB Container Manager to inject (store) the object reference of the
     UserFacade bean into the instance variable 'userFacade' after it is instantiated at runtime.
@@ -81,6 +81,15 @@ public class UserController implements Serializable {
     Getter and Setter Methods
     =========================
      */
+
+    public User getSelectProfile() {
+        return selectProfile;
+    }
+
+    public void setSelectProfile(User selectProfile) {
+        this.selectProfile = selectProfile;
+    }
+
     public String getUsername() {
         return username;
     }
@@ -244,6 +253,10 @@ public class UserController implements Serializable {
     Instance Methods
     ================
     */
+    public String redirectToSeller(Integer sellerId) {
+        selectProfile = userFacade.find(sellerId);
+        return "/review/sellerPage?faces-redirect=true";
+    }
 
     public User getSignedInUser() {
         /*
@@ -645,6 +658,24 @@ public class UserController implements Serializable {
         }
     }
 
+    public String sellerPhoto() {
+        List<UserPhoto> photoList = userPhotoFacade.findPhotosByUserPrimaryKey(selectProfile.getId());
+        if (photoList.isEmpty()) {
+            return Constants.PHOTOS_URI + "defaultUserPhoto.png";
+        }
+        String thumbnailFileName = photoList.get(0).getThumbnailFileName();
+
+        return Constants.PHOTOS_URI + thumbnailFileName;
+    }
+    public String reviewerPhoto(User reviewUser) {
+        List<UserPhoto> photoList = userPhotoFacade.findPhotosByUserPrimaryKey(reviewUser.getId());
+        if (photoList.isEmpty()) {
+            return Constants.PHOTOS_URI + "defaultUserPhoto.png";
+        }
+        String thumbnailFileName = photoList.get(0).getThumbnailFileName();
+
+        return Constants.PHOTOS_URI + thumbnailFileName;
+    }
     /*
     ***************************************
     Return Signed-In User's Thumbnail Photo
