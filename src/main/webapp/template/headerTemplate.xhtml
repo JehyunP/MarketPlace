@@ -71,12 +71,16 @@
                             <p:menu overlay="true" trigger="dynaButton" my="left top" at="left bottom" style="white-space: nowrap; width: auto !important;">
 
                                 <p:menuitem value="#{bundle.Home}" outcome="/index" icon="fas fa-home"/>
+
+                                <p:menuitem value="Public Listings" outcome="/publicList/DataView" icon="fas fa-eye"/>
+
                                 <!--
                                 ===========================================
                                 |   Menu Options IF a User is Signed In   |
                                 ===========================================
                                 -->
                                 <c:if test="#{userController.userIsSignedIn() == true}">
+                                    <p:menuitem value="My Listings" outcome="/userList/UserListings" icon="fas fa-list" />
 
                                     <p:menuitem outcome="/userAccount/Profile">
                                         <p:graphicImage cache="false" styleClass="smallProfilePhoto" value="#{userController.userPhoto()}" />
