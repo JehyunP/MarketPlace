@@ -7,7 +7,6 @@
         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
-      xmlns:f="jakarta.faces.core"
       xmlns:h="jakarta.faces.html"
       xmlns:c="jakarta.tags.core"
       xmlns:p="http://primefaces.org/ui">
@@ -33,7 +32,7 @@
                 <div align="center">
                     <h1> #{userController.selectProfile.firstName}&nbsp;#{userController.selectProfile.lastName}'s Profile </h1>
                     <!--
-                    USER'S PROFILE PHOTO: Display the user's account profile photo in a circle.
+                    USER'S PROFILE PHOTO: Display a user's account profile photo in a circle.
                     The cache="false" option enables immediate display of a newly uploaded photo without using cache.
                     -->
                     <p:graphicImage cache="false" styleClass="profilePhoto" value="#{userController.sellerPhoto()}"/>

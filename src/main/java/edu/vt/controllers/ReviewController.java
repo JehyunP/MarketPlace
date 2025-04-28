@@ -1,7 +1,10 @@
+/*
+ * Created by Walter Pereira Cruz on 2025.4.28
+ * Copyright © 2025 Walter Pereira Cruz. All rights reserved.
+ */
 package edu.vt.controllers;
 
 
-import edu.vt.EntityBeans.Listing;
 import edu.vt.EntityBeans.Review;
 
 import edu.vt.FacadeBeans.ReviewFacade;
@@ -39,19 +42,15 @@ public class ReviewController implements Serializable {
         Integer rating = review.getRating();
 
         //StringBuilder stars = new StringBuilder();
-        StringBuilder sb = new StringBuilder();
-        sb.append("<i class='fa fa-star' aria-hidden='true' style='margin:0 1px;'></i>".repeat(Math.max(0, rating)));
-        sb.append("<i class='fa-regular fa-star' aria-hidden='true' style='margin:0 1px;'></i>".repeat(Math.max(0, 5 - rating)));
-        //stars.append("★".repeat(Math.max(0, rating)));
-        //stars.append("☆".repeat(Math.max(0, 5 - rating)));
+        String sb = "<i class='fa fa-star' aria-hidden='true' style='margin:0 1px;'></i>".repeat(Math.max(0, rating)) +
+                "<i class='fa-regular fa-star' aria-hidden='true' style='margin:0 1px;'></i>".repeat(Math.max(0, 5 - rating));
 
         return
                 "<img src='" + photoUrl + "' class='smallProfilePhoto' "
                     + "     style='vertical-align:middle;margin-right:5px;'/>"
                     + name
                     + " "   // non-breaking space
-                    + sb.toString();
-                    //+ stars.toString();
+                    + sb;
     }
 
     public List<Review> getListOfReviews() {

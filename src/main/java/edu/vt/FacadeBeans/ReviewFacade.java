@@ -1,5 +1,5 @@
 /*
- * Created by Walter Pereira Cruz on 2025.4.21
+ * Created by Walter Pereira Cruz on 2025.4.28
  * Copyright © 2025 Walter Pereira Cruz. All rights reserved.
  */
 package edu.vt.FacadeBeans;
@@ -10,7 +10,6 @@ import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
-import java.io.Serializable;
 import java.util.List;
 
 @Stateless
