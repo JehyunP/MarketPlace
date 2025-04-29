@@ -30,6 +30,7 @@ public class ReviewController implements Serializable {
 
     private Review selected;
 
+
     @EJB
     private ReviewFacade reviewFacade;
 
@@ -100,6 +101,8 @@ public class ReviewController implements Serializable {
 
     public void create() {
         Methods.preserveMessages();
+        selected.setSellerId(userController.getSelectProfile());
+        selected.setUserId(userController.getSignedInUser());
 
         persist(JsfUtil.PersistAction.CREATE,"Review was Successfully Created!");
 
@@ -110,6 +113,11 @@ public class ReviewController implements Serializable {
         }
     }
 
+    public String cancel() {
+        // Unselect previously selected video object if any
+        selected = null;
+        return "/review/sellerPage?faces-redirect=true";
+    }
     /*
      **********************************************************************************************
      *   Perform CREATE, UPDATE (EDIT), and DELETE (DESTROY, REMOVE) Operations in the Database   *

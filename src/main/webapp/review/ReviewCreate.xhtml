@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Osman Balci and Chris Winfield on 2025.4.7
+  - Copyright © 2025 Osman Balci and Chris Winfield. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui" >
+
+<ui:composition>
+    <!--
+    ============================================================
+    |  Clicking the CREATE button displays this Dialog window  |
+    |  for the user to enter the data to create a new video.   |
+    ============================================================
+    -->
+    <p:dialog id="CreateReviewDlg" header="Create New Review" widgetVar="CreateReviewDialog"
+              modal="true" position="center" appendTo="@(body)" width="70%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <!-- class="ui-datatable-data" in siteStyles reduces row paddings -->
+        <h:form id="CreateReviewForm" class="ui-datatable-data">
+            <h:panelGroup id="display">
+                <div style="text-align: center">
+                    <p:outputLabel value="Rating:" for="Rating" />
+                    &nbsp;
+                    <p:rating id="Rating" value="#{reviewController.selected.rating}"
+                        requiredMessage="A rating is required to create a review!" required="true"/>
+                    <br/><br/>
+                    <p:outputLabel value="Description" for="Description" />
+                    <br/>
+                    <p:textEditor id="Description" widgetVar="editor1" value="#{reviewController.selected.description}" height="200px" secure="false"/>
+                </div>
+
+            </h:panelGroup>
+            <br /><br />
+            <h:panelGroup>
+                <div align="center">
+                    <!-- SAVE button -->
+                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                                     ajax="false" actionListener="#{reviewController.create()}"
+                                     update="display,:SellerProfileForm,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                     oncomplete="handleSubmit(args,'CreateReviewDialog');" />
+                    &nbsp;
+                    <!--
+                    CANCEL button: Call the cancel() method immediately without first rendering this JSF page.
+                    The cancel() method will make the selected country object null and show the List page.
+                    -->
+                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                     action="#{reviewController.cancel()}" ajax="false" immediate="true"
+                                     onclick="PF('CreateReviewDialog').hide()" />
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>

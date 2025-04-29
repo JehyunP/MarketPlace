@@ -16,6 +16,7 @@ import jakarta.ejb.EJBException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.IOException;
@@ -76,6 +77,8 @@ public class UserController implements Serializable {
     @EJB
     private UserPhotoFacade userPhotoFacade;
 
+    @Inject
+    private ChartController chartController;
     /*
     =========================
     Getter and Setter Methods
@@ -255,6 +258,7 @@ public class UserController implements Serializable {
     */
     public String redirectToSeller(Integer sellerId) {
         selectProfile = userFacade.find(sellerId);
+        chartController.createReviewsHistogramChart();
         return "/review/sellerPage?faces-redirect=true";
     }
 
