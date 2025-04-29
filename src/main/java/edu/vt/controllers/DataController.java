@@ -1,0 +1,55 @@
+package edu.vt.controllers;
+
+
+import edu.vt.globals.Constants;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+
+import java.io.Serializable;
+
+@Named("dataController")
+@SessionScoped
+
+/*
+ -----------------------------------------
+ This class is for controlling data of seller's items
+ */
+public class DataController implements Serializable {
+    private String[] categories = Constants.CATEGORIES;
+    private String selctedCategory;
+    private String searchString;
+
+
+
+
+    // Getter and Setter Methods
+    public String[] getCategories() {
+        return categories;
+    }
+
+    public void setCategories(String[] categories) {
+        this.categories = categories;
+    }
+
+    public String getSelctedCategory() {
+        return selctedCategory;
+    }
+
+    public void setSelctedCategory(String selctedCategory) {
+        this.selctedCategory = selctedCategory;
+    }
+
+    public String getSearchString() {
+        return searchString;
+    }
+
+    public void setSearchString(String searchString) {
+        this.searchString = searchString;
+    }
+
+
+    // Instance Methods
+    public String performSearch() {
+        return "";
+    }
+}

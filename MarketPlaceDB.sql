@@ -58,6 +58,8 @@ CREATE TABLE Listing
     zipcode VARCHAR(10) NOT NULL,
     public BOOLEAN NOT NULL,
     keywords VARCHAR(255) NOT NULL,
+    category VARCHAR(32) NOT NULL,
+    brand VARCHAR(64) NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE,
     PRIMARY KEY (id)
 );
@@ -83,3 +85,4 @@ CREATE TABLE ListingImage
     FOREIGN KEY (listing_id) REFERENCES Listing(id) ON DELETE CASCADE,
     PRIMARY KEY (id)
 );
+
