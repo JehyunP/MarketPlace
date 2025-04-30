@@ -729,4 +729,26 @@ public class UserController implements Serializable {
         }
     }
 
+    // User Addess information
+    public String getFullAddress(){
+        StringBuilder adress = new StringBuilder();
+        if (address1 != null && !address1.isEmpty()) {
+            adress.append(address1).append(", ");
+        }
+        if (address2 != null && !address2.isEmpty()) {
+            adress.append(address2).append(", ");
+        }
+        if (city != null && !city.isEmpty()) {
+            adress.append(city).append(", ");
+        }
+        if (stateName != null && !stateName.isEmpty()) {
+            adress.append(stateName).append(" ");
+        }
+        if (zipcode != null && !zipcode.isEmpty()) {
+            adress.append(zipcode);
+        }
+
+        return adress.toString().trim();
+    }
+
 }
