@@ -47,18 +47,27 @@
                     <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
                         <i class="fa-solid fa-cart-shopping" style = "font-size: 24px;"/>
                     </h:outputLink>
-                    <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
-                        <i class="fa-solid fa-location-dot" style = "font-size: 24px;"/>
-                    </h:outputLink>
-                    <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
-                        <i class="fa-solid fa-user" style = "font-size: 24px;"/>
-                    </h:outputLink>
+                    <p:commandLink onclick="PF('LocationDialog').show(); return false;" style="color: inherit;">
+                        <i class="fa-solid fa-location-dot" style="font-size: 24px;" />
+                    </p:commandLink>
+
+
+                    <!-- If User has log into web -> show User information -->
+                    <c:if test="#{userController.userIsSignedIn() == true}">
+                        <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:outputLink>
+                    </c:if>
+                    <!-- If User didnt log in -> move to login Page -->
+                    <c:if test="#{userController.userIsSignedIn() == false}">
+                        <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:outputLink>
+                    </c:if>
                 </h:panelGroup>
             </h:panelGroup>
-
-
-
         </h:form>
+        <ui:include src="/location/Location.xhtml"/>
     </ui:composition>
     <!-- Do not enter tags before the composition line since they are ignored by JSF -->
 </html>
