@@ -15,6 +15,7 @@ import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import org.primefaces.model.map.DefaultMapModel;
 import org.primefaces.model.map.LatLng;
@@ -46,6 +47,9 @@ public class PrivateListingController implements Serializable {
      */
     @EJB
     private ListingFacade ListingFacade;
+
+    @Inject
+    private PhotoUploadController photoUploadController;
 
     // 'selected' contains the object reference of the selected Listing object
     private Listing selected;
@@ -275,9 +279,10 @@ public class PrivateListingController implements Serializable {
 
 
 
-    public void prepareCreate() {
+    public String prepareCreate() {
         // Instantiate a new Listing object and store its object reference into instance variable 'selected'.
         selected = new Listing();
+        photoUploadController.clearFiles();
 
         // "user", the object reference of the signed-in user, was put into the SessionMap
         // in the initializeSessionMap() method of LoginManager upon user's sign in.
@@ -286,8 +291,32 @@ public class PrivateListingController implements Serializable {
 
         // Set selected Listing to belong to the signed-in user
         selected.setUserId(signedInUser);
+        return "/userList/CreateListing?faces-redirect=true";
     }
 
+    public String createListing() {
+        Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+        User signedInUser = (User) sessionMap.get("user");
+
+        selected.setDateListed(new Date());
+        selected.setAddress1(signedInUser.getAddress1());
+        selected.setAddress2(signedInUser.getAddress2());
+        selected.setCity(signedInUser.getCity());
+        selected.setStateName(signedInUser.getStateName());
+        selected.setZipcode(signedInUser.getZipcode());
+
+        ListingFacade.create(selected);
+
+
+        photoUploadController.storeImages(selected);
+
+        if (!JsfUtil.isValidationFailed()) {
+            selected = null;            // Remove selection
+            listOfListings = null;     // Invalidate listOfVisits to trigger re-query.
+        }
+
+        return "/userList/UserListings?faces-redirect=true";
+    }
 
     //=======================
     // Create a New User Visit

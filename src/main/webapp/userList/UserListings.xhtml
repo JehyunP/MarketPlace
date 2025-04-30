@@ -114,8 +114,11 @@
                                 <div align="center">
                                     <!-- CREATE button: id is used since it is referenced to be activated or deactivated -->
                                     <p:commandButton id="createButton" value="Create" icon="fas fa-plus" styleClass="rounded-button"
-                                                     actionListener="#{privateListingController.prepareCreate()}"
-                                                     update=":ListCreateForm" oncomplete="PF('ListCreateDialog').show()"/>
+                                                     action="#{privateListingController.prepareCreate()}" ajax="false"
+                                                     />
+<!--                                    <p:button id="createButton" outcome="/userList/CreateListing" value="Create" icon="fas fa-plus"-->
+<!--                                              styleClass="rounded-button"-->
+<!--                                              />-->
                                     &nbsp;
                                     <!-- VIEW button: id is used since it is referenced to be activated or deactivated -->
                                     <p:commandButton id="viewButton" value="View" icon="fas fa-eye" styleClass="rounded-button"
