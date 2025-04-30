@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Osman Balci and Chris Winfield on 2025.4.7
+  - Copyright © 2025 Osman Balci and Chris Winfield. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui" >
+
+<ui:composition>
+    <!--
+    ============================================================
+    |  Clicking the CREATE button displays this Dialog window  |
+    |  for the user to enter the data to create a new video.   |
+    ============================================================
+    -->
+    <p:dialog id="ListCreateDialog" header="Create New List" widgetVar="ListCreateDialog"
+              modal="true" position="center" appendTo="@(body)" width="50%" height="400"
+              showEffect="slide" hideEffect="fade" responsive="true">
+
+        <!-- class="ui-datatable-data" in siteStyles reduces row paddings -->
+        <h:form id="ListCreateForm" class="ui-datatable-data">
+            <h:panelGroup id="display">
+                <!--
+                When the user clicks the CREATE button in listUserLists.xhtml, actionListener="#{videoController.prepareCreate}"
+                executes the prepareCreate method in which a new List object is instantiated and its object reference
+                is stored in the "selected" instance variable. Thus, "selected" points to a newly created List object
+                with property (instance variable) values set to empty or null. The inputText data fields below are
+                intended to assign user-provided values to the properties of the newly created List object.
+                -->
+                <table border="0" align="center" cellpadding="5" cellspacing="0">
+                    <tbody>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Name:" for="name" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:inputText id="name" value="#{privateListingController.selected.itemName}" style="width:100%"
+                                         required="true" requiredMessage="Name is required!"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Description:" for="Description" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:inputText id="Description" value="#{privateListingController.selected.description}" style="width:100%"
+                                         required="true" requiredMessage="Description is required!" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Keywords:" for="Keywords" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <p:inputText id="Keywords" value="#{privateListingController.selected.keywords}" style="width:100%"
+                                         required="true" requiredMessage="Keywords are required!" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Brand:" for="brand" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputText id="brand" value="#{privateListingController.selected.brand}"
+                                         required="true" requiredMessage="Brand is required!"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap"  bgcolor="papayawhip">
+                            <p:outputLabel for="price" value="Price:" class="fieldLabel"/>
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace">
+                            <p:inputNumber id="price"
+                                           value="#{privateListingController.selected.price}"
+                                           decimalPlaces="2" thousandSeparator=","
+                                           symbol="$" symbolPosition="p"
+                                           required="true" requiredMessage="Please Enter Price!">
+                                <f:validateDoubleRange minimum="1" maximum="1000000"/>
+                            </p:inputNumber>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Date Listed:" for="date" />
+                        </td>
+                        <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                            <!--
+                            Date is stored in the database in the format YYYY-MM-DD so that it is sortable.
+                            However, we ask the user to enter the date as MM/DD/YYYY since it is the familiar format.
+                            ListController's videoReleaseDate Getter and Setter methods are used for date type conversion.
+                            -->
+                            <p:calendar id="date" pattern="MM/dd/yyyy" mask="true"
+                                        value="#{privateListingController.selected.dateListed}"
+                                        required="true" requiredMessage="Date Published is required!" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Is This Listing Public?" for="boolean"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:selectOneMenu id="boolean" value="#{privateListingController.selected.public}"
+                                             required="true" requiredMessage="Please Select Yes or No!" >
+                                <f:selectItem itemLabel="Select Yes/No" itemValue="" />
+                                <f:selectItem itemLabel="Yes" itemValue="True" />
+                                <f:selectItem itemLabel="No" itemValue="False" />
+                            </p:selectOneMenu>
+                        </td>
+                    </tr>
+
+                    <!--
+                    ********************************
+                    *        ADDRESS LINE 1        *
+                    ********************************
+                    -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Address Line 1:" for="address1"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:inputText id="address1" value="#{privateListingController.selected.address1}" style="width:100%"
+                                         required="true" requiredMessage="Address Line 1 is required!">
+                                <f:validateLength minimum="2"/>
+                            </p:inputText>
+                        </td>
+                    </tr>
+                    <!--
+                    ********************************
+                    *        ADDRESS LINE 2        *
+                    ********************************
+                    -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="Address Line 2:" for="address2"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:inputText id="address2" value="#{privateListingController.selected.address2}"
+                                         style="width:100%" required="false">
+                            </p:inputText>
+                        </td>
+                    </tr>
+                    <!--
+                    ********************************
+                    *             CITY             *
+                    ********************************
+                    -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="City:" for="city"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:inputText id="city" value="#{privateListingController.selected.city}"
+                                         required="true" requiredMessage="City name is required!">
+                                <f:validateLength minimum="2"/>
+                            </p:inputText>
+                        </td>
+                    </tr>
+                    <!--
+                    ********************************
+                    *          STATE NAME          *
+                    ********************************
+                    -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel value="State Name:" for="stateName"/>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:selectOneMenu id="stateName" value="#{privateListingController.selected.stateName}"
+                                             required="true" requiredMessage="Please Select a State name!" >
+                                <f:selectItem itemLabel="Select U.S. State" itemValue="" />
+                                <f:selectItems value="#{userController.listOfUSStateNames()}" />
+                            </p:selectOneMenu>
+                        </td>
+                    </tr>
+                    <!--
+                    ********************************
+                    *           ZIP CODE           *
+                    ********************************
+                    -->
+                    <tr>
+                        <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                            <p:outputLabel id="zipcodeEntry" value="Zip Code:" for="zipcode">
+                                &nbsp;<i class="fas fa-question-circle"/>
+                                <!--
+                                When the user mouses over the icon, a tooltip is displayed
+                                to provide context-sensitive help information to the user.
+                                -->
+                                <p:tooltip for="zipcodeEntry" value="Enter 5 digits or 9 digits with hyphen, e.g., 24060-1804"
+                                           showEffect="clip" hideEffect="explode" position="top"/>
+                            </p:outputLabel>
+                        </td>
+                        <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                            <p:inputText id="zipcode" value="#{privateListingController.selected.zipcode}"
+                                         required="true" requiredMessage="Zip Code is required!">
+                                <f:validateLength minimum="5"/>
+                                <!--
+                                Execute the "validate" method in the "ZipCodeValidator.java"
+                                class file to validate the ZIP code entered.
+                                -->
+                                <f:validator validatorId="zipCodeValidator"/>
+                            </p:inputText>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+            <br /><br />
+            <h:panelGroup>
+                <div align="center">
+                    <!-- SAVE button -->
+                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                                     ajax="false" actionListener="#{privateListingController.create()}"
+                                     update="display,:UserListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                     oncomplete="handleSubmit(args,'ListCreateDialog');" />
+                    &nbsp;
+                    <!--
+                    CANCEL button: Call the cancel() method immediately without first rendering this JSF page.
+                    The cancel() method will make the selected country object null and show the List page.
+                    -->
+                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                                     action="#{privateListingController.cancel()}" ajax="false" immediate="true"
+                                     onclick="PF('ListCreateDialog').hide()" />
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </p:dialog>
+</ui:composition>
+</html>

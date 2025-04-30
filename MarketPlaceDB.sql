@@ -49,6 +49,7 @@ CREATE TABLE Listing
 (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id INT UNSIGNED NOT NULL,
+    item_name varchar(128) NOT NULL,
     description VARCHAR(3000) NOT NULL,
     price DECIMAL(9, 2) NOT NULL,
     address1 VARCHAR(128) NOT NULL,
@@ -58,8 +59,9 @@ CREATE TABLE Listing
     zipcode VARCHAR(10) NOT NULL,
     public BOOLEAN NOT NULL,
     keywords VARCHAR(255) NOT NULL,
+    brand varchar(128) NOT NULL,
+    date_listed date NOT NULL,
     category VARCHAR(32) NOT NULL,
-    brand VARCHAR(64) NOT NULL,
     FOREIGN KEY (user_id) REFERENCES User(id) ON DELETE CASCADE,
     PRIMARY KEY (id)
 );
