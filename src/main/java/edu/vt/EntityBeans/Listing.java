@@ -70,7 +70,7 @@ public class Listing implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Column(name = "price")
-    private String price;
+    private Double price;
 
     // address1 VARCHAR(128) NOT NULL
     @Basic(optional = false)
@@ -250,11 +250,11 @@ public class Listing implements Serializable {
         this.dateListed = dateListed;
     }
 
-    public String getPrice() {
+    public Double getPrice() {
         return price;
     }
 
-    public void setPrice(String price) {
+    public void setPrice(Double price) {
         this.price = price;
     }
 

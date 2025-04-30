@@ -16,7 +16,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="#{userController.signedInUser.firstName}'s Files"/>
+        <h:outputText value="#{userController.signedInUser.firstName}'s Listed Items"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -24,7 +24,7 @@
         <c:if test="#{userController.userIsSignedIn() == true}">
             <div align="center">
                 <h:form id="UserListForm">
-                    <p:panel header="#{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName}'s Files">
+                    <p:panel header="Items #{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName} is Selling">
                         <p:dataTable id="datalist"
                                      value="#{privateListingController.listOfListings}"
                                      var="aListing"
@@ -39,8 +39,8 @@
                                      rowsPerPageTemplate="5,10,20,30,50,70,90"
                                      emptyMessage="No list found for the search query entered!" >
 
-                            <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
-                            <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
+                            <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton photosButton"/>
+                            <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton photosButton"/>
 
                             <!--
                             *************************
@@ -150,6 +150,10 @@
                                     <!-- *******************************************
                                     End of Display of the DELETE Confirmation dialog
                                     ******************************************** -->
+                                    &nbsp;
+                                    <p:button id="photosButton" value="Photos" icon="fas fa-camera" styleClass="rounded-button"
+                                              outcome="/userListPhoto/List"
+                                              disabled="#{empty privateListingController.selected}"/>
                                 </div>
                             </f:facet>
                         </p:dataTable>
