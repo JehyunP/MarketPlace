@@ -5,8 +5,11 @@
 package edu.vt.controllers;
 
 import edu.vt.EntityBeans.Listing;
+import edu.vt.EntityBeans.ListingImage;
 import edu.vt.EntityBeans.User;
+import edu.vt.EntityBeans.UserPhoto;
 import edu.vt.FacadeBeans.ListingFacade;
+import edu.vt.FacadeBeans.ListingImageFacade;
 import edu.vt.controllers.util.JsfUtil;
 import edu.vt.controllers.util.JsfUtil.PersistAction;
 import edu.vt.globals.Constants;
@@ -19,9 +22,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -36,7 +37,7 @@ public class PublicListingController implements Serializable {
     private List<Listing> listOfListings = null;
     private Listing selected;
     private String idOfVideoToPlay;
-
+    private List<Listing> myCart = new ArrayList<>();
 
     // searchItems = List of object references of video objects found in the search
     private List<Listing> searchItems = null;
@@ -55,6 +56,10 @@ public class PublicListingController implements Serializable {
      */
     @EJB
     private ListingFacade listingFacade;
+
+
+    @EJB
+    private ListingImageFacade listingPhotoFacade;
 
 
     @Inject
@@ -300,6 +305,44 @@ public class PublicListingController implements Serializable {
         return "/databaseSearch/DatabaseSearchResults?faces-redirect=true";
     }
 
+
+    public String[] listingPhotos(Integer listingId) {
+        /*
+        "user", the object reference of the signed-in user, was put into the SessionMap
+        in the initializeSessionMap() method of LoginManager upon user's sign in.
+         */
+
+
+        // Obtain only those files from the database that belong to the signed-in user
+        String [] listOfListingPhotos = listingPhotoFacade.findListingPhotosByListingPrimaryKey(listingId).stream().map(ListingImage::getFileUri).toArray(String[]::new);
+
+        if(listOfListingPhotos.length <= 0){
+            return new String[]{Constants.FILES_URI + "defaultListingPhoto.jpg"};
+        }
+
+
+        return listOfListingPhotos;
+    }
+
+    public double getTotal(){
+        return myCart.stream().map(Listing::getPrice).reduce(0.0, Double::sum);
+    }
+
+    public void addToCart(Listing listing) {
+
+        Methods.preserveMessages();
+
+        myCart.add(listing);
+
+        JsfUtil.addSuccessMessage("Listing was successfully Added to Cart!");
+
+
+    }
+
+    public List<Listing> getMyCart() {
+
+        return myCart;
+    }
 
 
 

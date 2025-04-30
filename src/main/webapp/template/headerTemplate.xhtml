@@ -27,9 +27,9 @@
             <h:panelGroup layout="block" style="display: flex; justify-content: center; align-items: center; padding: 10px; background-color: #9EA0AA;">
                 <!-- Logo -->
                 <!-- Use EL to reference the image file since it will be accessed from all UI pages -->
-                <h:outputLink value="/index" style="color: inherit">
+                <h:link outcome="/index" style="color: inherit">
                     <i class="fa-solid fa-shop" style="font-size: 80px; margin-left: 30px"/>
-                </h:outputLink>
+                </h:link>
 
                 <!-- Category Dropdown -->
                 <p:selectOneMenu value="#{dataController.selctedCategory}" style="margin-right: 5px; margin-left: 400px">
@@ -44,15 +44,32 @@
 
                 <!-- Right Side Icons -->
                 <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto;">
-                    <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
+
+                    <h:link outcome="/publicList/DataView" style="color: inherit;" title="Public Listings">
+                        <i class="fa-solid fa-shop" style = "font-size: 24px;"/>
+                    </h:link>
+                    <c:if test="#{userController.userIsSignedIn() == true}">
+                        <h:link outcome="/userList/UserListings" style="color: inherit;" title="My Listings">
+                            <i class="fas fa-hand-holding-usd" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+                    <h:link outcome="/userCart/DataView" style="color: inherit;" title="My Cart">
                         <i class="fa-solid fa-cart-shopping" style = "font-size: 24px;"/>
-                    </h:outputLink>
-                    <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
+                    </h:link>
+                    <h:link outcome="/template/contentTemplate.xhtml" style="color: inherit;">
                         <i class="fa-solid fa-location-dot" style = "font-size: 24px;"/>
-                    </h:outputLink>
-                    <h:outputLink value="/template/contentTemplate.xhtml" style="color: inherit;">
-                        <i class="fa-solid fa-user" style = "font-size: 24px;"/>
-                    </h:outputLink>
+                    </h:link>
+                    <c:if test="#{userController.userIsSignedIn() == true}">
+                        <h:link outcome="/userAccount/Profile" style="color: inherit;" title="My Profile">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+                    <c:if test="#{userController.userIsSignedIn() == false}">
+                        <h:link outcome="/signIn/SignIn" style="color: inherit;" title="Sign In">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+
                 </h:panelGroup>
             </h:panelGroup>
 

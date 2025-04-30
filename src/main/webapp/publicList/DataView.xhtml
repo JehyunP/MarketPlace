@@ -43,6 +43,10 @@
                         <table border="0" align="left" cellpadding="5" cellspacing="0" bgcolor="oldlace">
                             <tbody>
                             <tr>
+                                <td width="100" align="left">
+                                    <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
+                                         alt="Listing Image" width="100px"/>
+                                </td>
                                 <td width="180" align="left">
                                     <!-- List Name -->
                                     <h:outputText value="#{aList.itemName}"/>
@@ -55,6 +59,11 @@
                                                      actionListener="#{publicListingController.setSelected(aList)}"
                                                      update=":ListViewDlg"
                                                      oncomplete="PF('ListViewDialog').show()"/>
+                                    <p:commandButton icon="fas fa-plus" styleClass="rounded-button ui-button-filled"
+                                                     title="Add to Favoirites"
+                                                     action="#{publicListingController.addToCart(aList)}"
+                                                     update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                    />
                                 </td>
                             </tr>
                             </tbody>
@@ -63,6 +72,10 @@
 
                     <p:dataViewListItem>
                         <div align="center" style="display:inline-block; margin-bottom: 20px; background-color: oldlace;">
+                            <div align="left" style="width:100px; vertical-align: top; display: inline-block;">
+                                <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
+                                     alt="Listing Image" width="100px"/>
+                            </div>
                             <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
                                 <h:outputText value="#{aList.itemName}"/>
                             </div>
@@ -74,6 +87,11 @@
                                                  actionListener="#{publicListingController.setSelected(aList)}"
                                                  update=":ListViewDlg"
                                                  oncomplete="PF('ListViewDialog').show()"/>
+                                <p:commandButton icon="fas fa-plus" styleClass="rounded-button ui-button-filled"
+                                                 title="Add to Favoirites"
+                                                 action="#{publicListingController.addToCart(aList)}"
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                />
                             </div>
                         </div>
                     </p:dataViewListItem>
