@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Osman Balci and Chris Winfield on 2025.4.7
+  - Copyright © 2025 Osman Balci and Chris Winfield. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:c="jakarta.tags.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<!-- This page is constructed based on the siteTemplate -->
+<ui:composition template="/template/siteTemplate.xhtml">
+    <ui:define name="title">
+        <!-- Set the page title -->
+        <h:outputText value="#{userController.signedInUser.firstName}'s Files"/>
+    </ui:define>
+
+    <!-- Create the content for this page below -->
+    <ui:define name="editableContent">
+        <c:if test="#{userController.userIsSignedIn() == true}">
+            <div align="center">
+                <h:form id="UserListForm">
+                    <p:panel header="#{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName}'s Files">
+                        <p:dataTable id="datalist"
+                                     value="#{privateListingController.listOfListings}"
+                                     var="aListing"
+                                     widgetVar="userListsDataTable"
+                                     selectionMode="single"
+                                     selection="#{privateListingController.selected}"
+                                     reflow="true"
+                                     showGridlines="true"
+                                     paginator="true"
+                                     rowKey="#{aListing.id}"
+                                     rows="5"
+                                     rowsPerPageTemplate="5,10,20,30,50,70,90"
+                                     emptyMessage="No list found for the search query entered!" >
+
+                            <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
+                            <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
+
+                            <!--
+                            *************************
+                            *   Data Table Header   *
+                            *************************
+                            -->
+                            <f:facet name="header">
+                                <div align="center">
+                                    <p:inputText id="globalFilter" onkeyup="PF('userListsDataTable').filter()" filterMatchMode="contains"
+                                                 style="width: 250px"
+                                                 placeholder="Enter Global Search Query" />
+                                    &nbsp;
+                                    <p:commandButton type="button" value="Clear All Filters" styleClass="ui-button-outlined"
+                                                     icon="fas fa-undo" onclick="PF('listsDataTable').clearFilters()" />
+                                </div>
+                            </f:facet>
+
+
+                            <!--
+                            ********************
+                            *   List Name   *
+                            ********************
+                            -->
+                            <p:column headerText="Name" sortBy="#{aListing.itemName}"
+                                      filterBy="#{aListing.itemName}" filterMatchMode="contains"
+                                      style="width: 100px; vertical-align: top">
+                                <h:outputText value="#{aListing.itemName}" styleClass="scrollableTextBox"/>
+                            </p:column>
+
+                            <!--
+                            ********************
+                            *   List Description   *
+                            ********************
+                            -->
+                            <p:column headerText="Description" sortBy="#{aListing.description}"
+                                      filterBy="#{aListing.description}" filterMatchMode="contains"
+                                      style="width: 200px; vertical-align: top">
+                                <h:outputText value="#{aListing.itemName}" styleClass="scrollableTextBox"/>
+                            </p:column>
+
+                            <!--
+                            ********************
+                            *   Price   *
+                            ********************
+                            -->
+                            <p:column headerText="Price" sortBy="#{aListing.price}"
+                                      style="width: 50px; vertical-align: top"
+                                      decimalPlaces="2" thousandSeparator=","
+                                      symbol="$" symbolPosition="p">
+                                <h:outputText value="#{aListing.price}"/>
+                            </p:column>
+
+                            <!--
+                            *****************************
+                            *   Date Listed *
+                            *****************************
+                            -->
+                            <p:column headerText="Date Listed" sortBy="#{aListing.dateListed}"
+                                      style="width: 50px; vertical-align: top">
+                                <h:outputText value="#{aListing.dateListed}">
+                                    <f:convertDateTime pattern="MM/dd/yyyy" />
+                                </h:outputText>
+                            </p:column>
+
+                            <!--
+                            *************************
+                            *   Data Table Footer   *
+                            *************************
+                            -->
+                            <f:facet name="footer">
+                                <div align="center">
+                                    <!-- CREATE button: id is used since it is referenced to be activated or deactivated -->
+                                    <p:commandButton id="createButton" value="Create" icon="fas fa-plus" styleClass="rounded-button"
+                                                     action="#{privateListingController.prepareCreate()}" ajax="false"
+                                                     />
+<!--                                    <p:button id="createButton" outcome="/userList/CreateListing" value="Create" icon="fas fa-plus"-->
+<!--                                              styleClass="rounded-button"-->
+<!--                                              />-->
+                                    &nbsp;
+                                    <!-- VIEW button: id is used since it is referenced to be activated or deactivated -->
+                                    <p:commandButton id="viewButton" value="View" icon="fas fa-eye" styleClass="rounded-button"
+                                                     update=":ListViewDlg" oncomplete="PF('ListViewDialog').show()"
+                                                     disabled="#{empty privateListingController.selected}"/>
+                                    &nbsp;
+                                    <!-- EDIT button: id is used since it is referenced to be activated or deactivated -->
+                                    <p:commandButton id="editButton" value="Edit" icon="fas fa-edit" styleClass="rounded-button"
+                                                     update=":ListEditDlg" oncomplete="PF('ListEditDialog').show()"
+                                                     disabled="#{empty privateListingController.selected}"/>
+                                    &nbsp;
+                                    <!-- ***************************************************
+                                    Display a Confirmation dialog for the DELETE button
+                                    id is used since it is referenced to be activated or not
+                                    **************************************************** -->
+                                    <p:commandButton id="deleteButton" value="Delete" icon="fas fa-trash-alt"  styleClass="rounded-button"
+                                                     actionListener="#{privateListingController.destroy()}"
+                                                     update="datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
+                                                     disabled="#{empty privateListingController.selected}">
+
+                                        <p:confirm header="Deletion Confirmation"
+                                                   message="Are you sure you want to permanently delete the selected list #{privateListingController.selected.itemName} from the database?"/>
+                                    </p:commandButton>
+
+                                    <p:confirmDialog id="confirmDialogBox" global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                                        <div align="center">
+                                            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="fas fa-window-close" />
+                                            &nbsp;
+                                            <p:commandButton value="Yes" type="button" class="ui-confirmdialog-yes ui-button-danger" icon="fas fa-check-square" />
+                                        </div>
+                                    </p:confirmDialog>
+                                    <!-- *******************************************
+                                    End of Display of the DELETE Confirmation dialog
+                                    ******************************************** -->
+                                </div>
+                            </f:facet>
+                        </p:dataTable>
+                    </p:panel>
+                </h:form>
+            </div>
+        </c:if>
+        <c:if test="#{userController.userIsSignedIn() == false}">
+            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+        </c:if>
+
+        <!-- Clicking the Create button displays the included Create.xhtml file in a dialog window on top of this page. -->
+        <ui:include src="/userList/Create.xhtml"/>
+
+        <!-- Clicking the View button displays the included View.xhtml file in a dialog window on top of this page. -->
+        <ui:include src="/userList/View.xhtml"/>
+
+        <!-- Clicking the Edit button displays the included Edit.xhtml file in a dialog window on top of this page. -->
+        <ui:include src="/userList/Edit.xhtml"/>
+
+    </ui:define>
+</ui:composition>
+<!-- Do not enter tags after the composition line since they are ignored by Jakarta Faces -->
+</html>

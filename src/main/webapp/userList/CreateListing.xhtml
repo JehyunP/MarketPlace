@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Andreas Paraskevopoulos on 2025.4.29
+  - Copyright © 2025 Osman Balci. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:c="jakarta.tags.core"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<!-- This page is constructed based on the siteTemplate -->
+<ui:composition template="/template/siteTemplate.xhtml">
+
+    <ui:define name="title">
+        <!-- Set the page title -->
+        <h:outputText value="Create Listing"/>
+    </ui:define>
+
+    <!-- Create the content for this page below -->
+    <ui:define name="editableContent">
+        <c:if test="#{userController.userIsSignedIn() == true}">
+            <!--            <div align="center">-->
+            <h:form id="listingForm" enctype="multipart/form-data">
+                <p:panel header="Create New Listing" style="width: 100%; margin: auto;">
+                    <p:panelGrid columns="2" columnClasses="leftCol,rightCol" style="width:100%">
+                        <p:panel header="Upload Images" style="height:100%;">
+                            <p:fileUpload id="uploadAnyFile" listener="#{photoUploadController.handleFileUpload}"
+                                          mode="advanced" multiple="true" dragDrop="true"
+                                          update="growlInfoMessage, growlWarningMessage, growlErrorMessage, growlFatalMessage, uploadedImages">
+                                <p:validateFile fileLimit="5" sizeLimit="10485760"/>
+                            </p:fileUpload>
+                            <h:panelGroup id="uploadedImages">
+                                <p:outputPanel rendered="#{not empty photoUploadController.files}">
+                                    <div style="display: flex; flex-wrap: wrap; margin-top: 10px;">
+                                        <ui:repeat value="#{photoUploadController.files}" var="image" varStatus="status">
+                                            <div style="position: relative; margin: 5px;">
+<!--                                                style="object-fit: cover; border: 1px solid #ccc; border-radius: 4px;"-->
+                                                <img src="#{photoUploadController.getBase64Image(image)}"
+                                                     alt="uploaded photo" width="100px" height="100px"
+                                                     style="object-fit: cover; border: 1px solid #ccc; border-radius: 4px;"
+                                                />
+                                                <p:commandButton icon="pi pi-times"
+                                                                 action="#{photoUploadController.removeFile(status.index)}"
+                                                                 process="@this" update=":listingForm:uploadedImages"
+                                                                 styleClass="rounded-button ui-button-danger"
+                                                                 style="position: absolute; top: -8px; right: -8px; z-index: 10; width: 24px; height: 24px;"
+                                                                 title="Remove"/>
+                                            </div>
+                                        </ui:repeat>
+                                    </div>
+                                </p:outputPanel>
+                            </h:panelGroup>
+                        </p:panel>
+                        <p:panel style="height:100%;">
+                            <br/>
+                            <span class="ui-float-label" >
+                               <p:inputText id="item-name" value="#{privateListingController.selected.itemName}" style="width:100%" required="true"/>
+                               <p:outputLabel for="@previous" value="Item Name"/>
+                           </span>
+                            <br/>
+                            <span class="ui-float-label">
+                               <p:inputTextarea id="item-description"
+                                                value="#{privateListingController.selected.description}" style="width:100%" required="true"/>
+                               <p:outputLabel for="@previous" value="Description"/>
+                           </span>
+                            <br/>
+                            <span class="ui-float-label">
+                               <p:inputText id="keywords" value="#{privateListingController.selected.keywords}" style="width:100%" required="true"/>
+                               <p:outputLabel for="@previous" value="Keywords"/>
+                           </span>
+                            <br/>
+                            <span class="ui-float-label">
+                               <p:inputText id="brand" value="#{privateListingController.selected.brand}" style="width:100%" required="true"/>
+                               <p:outputLabel for="@previous" value="Brand"/>
+                           </span>
+                            <br/>
+                            <p:selectOneMenu id="category" value="#{privateListingController.selected.category}" required="true">
+                                <f:selectItem itemLabel="Select Category" itemValue=""/>
+                                <f:selectItems value="#{dataController.categories}" />
+                            </p:selectOneMenu>
+                            <br/><br/>
+                            <span class="ui-float-label">
+                                <p:inputNumber id="price"
+                                               value="#{privateListingController.selected.price}"
+                                               symbol="$"
+                                               minValue="0.01"
+                                               decimalPlaces="2"
+                                               required="true"
+                                               style="width:100%" />
+
+                                <p:outputLabel for="@previous" value="Price"/>
+                            </span>
+                            <br/><br/>
+                            <p:selectBooleanCheckbox id="public" value="#{privateListingController.selected.public}" itemLabel="Make Public"/>
+                            <br/><br/>
+                            <p:commandButton value="Submit Listing" action="#{privateListingController.createListing()}"
+                                             update="listingForm" icon="pi pi-check"/>
+                        </p:panel>
+                    </p:panelGrid>
+                </p:panel>
+            </h:form>
+            <!--            </div>-->
+        </c:if>
+        <c:if test="#{userController.userIsSignedIn() == false}">
+            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+        </c:if>
+    </ui:define>
+</ui:composition>
+</html>
