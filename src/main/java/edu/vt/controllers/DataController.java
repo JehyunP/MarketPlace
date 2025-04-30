@@ -3,6 +3,7 @@ package edu.vt.controllers;
 
 import edu.vt.globals.Constants;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
@@ -19,7 +20,10 @@ public class DataController implements Serializable {
     private String selctedCategory;
     private String searchString;
 
+    // Location information -> default: User info
 
+    @Inject
+    private UserController userController;
 
 
     // Getter and Setter Methods
