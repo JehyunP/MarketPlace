@@ -32,29 +32,29 @@ public class PhotoService {
         listOfPhotos = new ArrayList<>();
 
         listOfPhotos.add(new Photo("/resources/images/photos/photo1.jpg", "/resources/images/photos/photo1s.jpg",
-                "Description for Photo 1", "Yellowstone National Park is a nearly 3,500-sq.-mile wilderness recreation area atop a volcanic hot spot."));
+                "Description for Photo 1", "In 2022, there were 268 million online shoppers in the United States."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo2.jpg", "/resources/images/photos/photo2s.jpg",
-                "Description for Photo 2", "Yosemite National Park is in California’s Sierra Nevada mountains."));
+                "Description for Photo 2", "According to recent estimates, global e-commerce sales will reach $58.74 Trillion by 2028."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo3.jpg", "/resources/images/photos/photo3s.jpg",
-                "Description for Photo 3", "Zion National Park is a southwest Utah nature preserve distinguished by Zion Canyon’s steep red cliffs."));
+                "Description for Photo 3", "The most popular product categories purchased online include clothing and footwear, books, and electronics."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo4.jpg", "/resources/images/photos/photo4s.jpg",
-                "Description for Photo 4", "Grand Canyon National Park has its layered bands of red rock revealing millions of years of geological history."));
+                "Description for Photo 4", "Amazon, Walmart, eBay, and AliExpress rank as the top e-commerce sites in terms of visitor traffic."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo5.jpg", "/resources/images/photos/photo5s.jpg",
-                "Description for Photo 5", "Grand Teton National Park encompasses the Teton mountain range, the 4,000-meter Grand Teton peak."));
+                "Description for Photo 5", "In 2025, it is estimated that there will be 12 million – 24 million eCommerce stores globally."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo6.jpg", "/resources/images/photos/photo6s.jpg",
-                "Description for Photo 6", "Rocky Mountain National Park spans the Continental Divide and encompasses protected mountains, forests and alpine tundra."));
+                "Description for Photo 6", "38% of shoppers will leave a website if it looks unattractive."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo7.jpg", "/resources/images/photos/photo7s.jpg",
-                "Description for Photo 7", "Great Smoky Mountains National Park encompasses lush forests and an abundance of wildflowers that bloom year-round."));
+                "Description for Photo 7", "Mobile e-commerce revenue projected to reach $728.28 billion in 2025."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo8.jpg", "/resources/images/photos/photo8s.jpg",
-                "Description for Photo 8", "Acadia National Park is a 47,000-acre Atlantic coast recreation area primarily on Maine's Mount Desert Island."));
+                "Description for Photo 8", "The number one reason for shopping cart abandonment is unexpected extra costs."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo9.jpg", "/resources/images/photos/photo9s.jpg",
-                "Description for Photo 9", "Glacier National Park is a 1,583-sq.-mi. wilderness area with glacier-carved peaks and valleys running to the Canadian border."));
+                "Description for Photo 9", "47% of consumers are open to using a chatbot to make an online purchase."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo10.jpg", "/resources/images/photos/photo10s.jpg",
-                "Description for Photo 10", "Olympic National Park sprawls across several different ecosystems, from the dramatic peaks of the Olympic Mountains to old-growth forests."));
+                "Description for Photo 10", "Debit and credit cards remain the most favored payment methods for online transactions."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo11.jpg", "/resources/images/photos/photo11s.jpg",
-                "Description for Photo 11", "Bryce Canyon National Park is known for crimson-colored hoodoos, which are spire-shaped rock formations."));
+                "Description for Photo 11", "60% of Millennial's and Gen Z shoppers prefer digital wallets."));
         listOfPhotos.add(new Photo("/resources/images/photos/photo12.jpg", "/resources/images/photos/photo12s.jpg",
-                "Description for Photo 12", "Joshua Tree National Park is characterized by rugged rock formations and stark desert landscapes."));
+                "Description for Photo 12", "While still a niche, 5% of online retailers now accept cryptocurrencies."));
     }
 
     /*
