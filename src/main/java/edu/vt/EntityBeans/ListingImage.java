@@ -66,6 +66,7 @@ public class ListingImage implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+
     // extension ENUM('jpeg', 'jpg', 'png', 'gif') NOT NULL
     @Basic(optional = false)
     @NotNull
@@ -73,6 +74,7 @@ public class ListingImage implements Serializable {
     @Column(name = "extension")
     private String extension;
 
+    // photo_filename VARCHAR(255) NOT NULL
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 255)
@@ -175,7 +177,6 @@ public class ListingImage implements Serializable {
      *   Instance Methods Used Internally   *
      ****************************************
      */
-
     // Generate and return a hash code value for the object with database primary key id
     @Override
     public int hashCode() {
@@ -189,6 +190,7 @@ public class ListingImage implements Serializable {
      Parameter object = ParkVisitPhoto object identified by 'object'
      Returns True if the ParkVisitPhoto 'object' and 'id' are the same; otherwise, return False
      */
+
     @Override
     public boolean equals(Object object) {
         if (!(object instanceof ListingImage other)) {
@@ -202,5 +204,4 @@ public class ListingImage implements Serializable {
     public String toString() {
         return id.toString();
     }
-
 }

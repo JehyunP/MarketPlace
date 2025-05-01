@@ -1,19 +1,26 @@
 /*
+ * Created by Andreas Paraskevopoulos on 2025.4.30
+ * Copyright © 2025 Osman Balci. All rights reserved.
  * Created by Tejas Navada on 2025.4.23
  * Copyright © 2025 Tejas Navada. All rights reserved.
  */
 
 package edu.vt.FacadeBeans;
 
+
+import edu.vt.EntityBeans.Listing;
+
 import edu.vt.EntityBeans.ListingImage;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+
 import java.util.List;
 
 // @Stateless annotation implies that the conversational state with the client shall NOT be maintained.
 @Stateless
 public class ListingImageFacade extends AbstractFacade<ListingImage> {
+
     /*
     ---------------------------------------------------------------------------------------------
     The EntityManager is an API that enables database CRUD (Create Read Update Delete) operations
@@ -85,7 +92,5 @@ public class ListingImageFacade extends AbstractFacade<ListingImage> {
                 .setParameter("filename", file_name)
                 .getResultList();
     }
-
-
 
 }

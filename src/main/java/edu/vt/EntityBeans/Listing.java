@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Size;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 // The @Entity annotation designates this class as a Jakarta Persistence Entity POJO class representing the database table Listing.
@@ -69,8 +70,9 @@ public class Listing implements Serializable {
     // price DECIMAL(9,2) NOT NULL
     @Basic(optional = false)
     @NotNull
-    @Column(name = "price")
-    private Double price;
+    @Column(name = "price", precision = 9, scale = 2)
+    private BigDecimal price;
+
 
     // address1 VARCHAR(128) NOT NULL
     @Basic(optional = false)
@@ -118,6 +120,13 @@ public class Listing implements Serializable {
     @Size(min = 1, max = 128)
     @Column(name = "brand")
     private String brand;
+
+    // brand VARCHAR(128) NOT NULL
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 32)
+    @Column(name = "category")
+    private String category;
 
     // date_listed DATE NOT NULL
     // date_listed is of SQL date type and is always recorded
@@ -250,11 +259,12 @@ public class Listing implements Serializable {
         this.dateListed = dateListed;
     }
 
-    public Double getPrice() {
+
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
@@ -264,6 +274,14 @@ public class Listing implements Serializable {
 
     public void setPublic(Boolean aPublic) {
         isPublic = aPublic;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     /*
