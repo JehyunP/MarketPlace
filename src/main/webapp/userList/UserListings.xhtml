@@ -163,7 +163,7 @@
                                     <!-- ebay button: id is used since it is referenced to be activated or deactivated -->
                                     <p:commandButton id="ebayButton" value="Similar Items" icon="fas fa-eye" styleClass="rounded-button"
                                                      process="@this"
-                                                     actionListener="#{ebayApiSearchController.fetchListOfItems(privateListingController.selected.itemName,0)}"
+                                                     actionListener="#{ebayApiSearchController.fetchListOfItems(privateListingController.selected.itemName,privateListingController.selected.price)}"
                                                      update=":ItemViewDlg" oncomplete="PF('ItemViewDialog').show()"
                                                      disabled="#{empty privateListingController.selected}"/>
                                     &nbsp;
