@@ -162,6 +162,10 @@
                     <p:commandButton id="sendOffer" value="Send Offer" icon="fas fa-hand-holding-usd" styleClass="rounded-button"
                                      action="#{publicListingController.goToSendOffer()}" ajax="false"
                     />
+                    &nbsp;
+                    <p:commandButton id="sellerProfile" value="Seller Profile" icon="fas fa-user" styleClass="rounded-button"
+                                     action="#{userController.redirectToSeller(publicListingController.selected.userId.id)}" ajax="false"
+                    />
                 </div>
             </h:panelGroup>
         </h:form>

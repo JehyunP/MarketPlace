@@ -68,6 +68,9 @@ public class ReviewController implements Serializable {
         if (listOfReviews == null) {
             listOfReviews = reviewFacade.findReviewBySeller(userController.getSelectProfile().getId());
         }
+        if(listOfReviews.isEmpty()){
+            return 0.0;
+        }
         Double res = 0.0;
         // calculate average rating
         for (Review review : listOfReviews) {

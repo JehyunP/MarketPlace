@@ -107,7 +107,6 @@
                                 <h:outputText value="#{publicListingController.selected.public}"/>
                             </td>
                         </tr>
-
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
                                 <h:outputText value="Address Line 1:"/>
@@ -163,6 +162,10 @@
                         &nbsp;
                         <p:commandButton id="sendOffer" value="Send Offer" icon="fas fa-hand-holding-usd" styleClass="rounded-button"
                                          action="#{publicListingController.goToSendOffer()}" ajax="false"
+                        />
+                        &nbsp;
+                        <p:commandButton id="sellerProfile" value="Seller Profile" icon="fas fa-user" styleClass="rounded-button"
+                                         action="#{userController.redirectToSeller(publicListingController.selected.userId.id)}" ajax="false"
                         />
                     </c:if>
                 </div>
