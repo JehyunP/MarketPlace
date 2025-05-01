@@ -103,6 +103,7 @@ public class ReviewController implements Serializable {
     }
 
     public void create() {
+        chartController.createReviewsHistogramChart();
         Methods.preserveMessages();
         selected.setSellerId(userController.getSelectProfile());
         selected.setUserId(userController.getSignedInUser());
