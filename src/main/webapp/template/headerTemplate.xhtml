@@ -32,15 +32,15 @@ siteTemplate for the entire site, achieving great maintainability.
             </h:link>
 
             <!-- Category Dropdown -->
-            <p:selectOneMenu value="#{dataController.selctedCategory}" style="margin-right: 5px; margin-left: 400px">
+            <p:selectOneMenu value="#{searchController.searchCategory}" style="margin-right: 5px; margin-left: 400px">
                 <f:selectItem itemLabel="All" itemValue="all" />
-                <f:selectItems value="#{dataController.categories}"
+                <f:selectItems value="#{searchController.categories}"
                                var = "category" itemLabel="#{category}" itemValue="#{category}" />
             </p:selectOneMenu>
 
             <!-- Search Bar -->
-            <p:inputText value="#{dataController.searchString}" placeholder="Search..." style="width: 500px; margin-right: 5px;" />
-            <p:commandButton icon="fa-solid fa-magnifying-glass" action="#{dataController.performSearch()}" style="background-color: #f4c065; border: none"/>
+            <p:inputText value="#{searchController.searchString}" placeholder="Search..." style="width: 500px; margin-right: 5px;" />
+            <p:commandButton icon="fa-solid fa-magnifying-glass" action="#{searchController.performSearch()}" style="background-color: #f4c065; border: none"/>
 
 
             <!-- Right Side Icons -->

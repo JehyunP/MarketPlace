@@ -5,10 +5,13 @@
 package edu.vt.FacadeBeans;
 
 import edu.vt.EntityBeans.Listing;
+import edu.vt.EntityBeans.ListingImage;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
+import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 // @Stateless annotation implies that the conversational state with the client shall NOT be maintained.
@@ -71,4 +74,47 @@ public class ListingFacade extends AbstractFacade<Listing> {
                 .getResultList();
     }
 
+    public List<Listing> findListingByCategory(String category) {
+        return entityManager.createNamedQuery("Listing.findListByCategory")
+                .setParameter("category", category)
+                .getResultList();
+    }
+
+    public List<String> findAllBrand(){
+        return entityManager.createNamedQuery("Listing.findAllBrand", String.class).getResultList();
+    }
+
+    public List<Listing> findListingsByBrand(String brand) {
+        return entityManager.createNamedQuery("Listing.findListsByBrand")
+                .setParameter("brand", brand)
+                .getResultList();
+    }
+
+
+    public List<Listing> findListingsByPrice(BigDecimal minPrice, BigDecimal maxPrice) {
+        return entityManager.createNamedQuery("Listing.findListsByPrice")
+                .setParameter("minPrice", minPrice)
+                .setParameter("maxPrice", maxPrice)
+                .getResultList();
+    }
+
+    public List<Listing> findListingsByDate(Date minDate, Date maxDate) {
+        return entityManager.createNamedQuery("Listing.findListsByDate")
+                .setParameter("minDate", minDate)
+                .setParameter("maxDate", maxDate)
+                .getResultList();
+    }
+
+    public List<Listing> findListingsBySearchStringAll(String keywords) {
+        return entityManager.createNamedQuery("Listing.findSearchStringAll")
+                .setParameter("keywords", keywords)
+                .getResultList();
+    }
+
+    public List<Listing> findListingsBySearchStringCategory(String category, String keywords) {
+        return entityManager.createNamedQuery("Listing.findSearchStringCategory")
+                .setParameter("keywords", keywords)
+                .setParameter("category", category)
+                .getResultList();
+    }
 }

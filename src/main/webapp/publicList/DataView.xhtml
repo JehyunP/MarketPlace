@@ -20,10 +20,128 @@
         <h:outputText value="Public Listings"/>
     </ui:define>
 
+
     <!-- Create the content for this page below -->
     <ui:define name="editableContent">
         <div align="center">
             <h:form id="ListsDataViewForm">
+                <p:growl>
+                    <p:autoUpdate/>
+                </p:growl>
+                <h:panelGroup layout="block" style="display: flex; gap: 40px; justify-content: center;">
+
+                    <!-- Category Filter -->
+                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                        <h5 style="margin-bottom: 10px;">Category</h5>
+                        <p:selectOneListbox value="#{publicListingController.filterCategory}"
+                                            size="4"
+                                            style="overflow-y: auto; height: 150px;">
+                            <f:selectItems value="#{publicListingController.categories}"
+                                           var="cat" itemLabel="#{cat}" itemValue="#{cat}" />
+                            <p:ajax event="valueChange"
+                                    listener="#{publicListingController.refreshFilter}"
+                                    update="ListsDataViewForm"/>
+                        </p:selectOneListbox>
+                    </h:panelGroup>
+
+                    <!-- Brand Filter -->
+                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                        <h5 style="margin-bottom: 10px;">Brand</h5>
+                        <p:selectOneListbox value="#{publicListingController.filterBrand}"
+                                            size="4"
+                                            style="overflow-y: auto; height: 150px;">
+                            <f:selectItems value="#{publicListingController.brands}"
+                                           var="brand" itemLabel="#{brand}" itemValue="#{brand}" />
+                            <p:ajax event="valueChange"
+                                    listener="#{publicListingController.refreshFilter}"
+                                    update="ListsDataViewForm"/>
+                        </p:selectOneListbox>
+                    </h:panelGroup>
+
+
+                    <!-- Price Filter -->
+                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                        <h5 style="margin-bottom: 10px;">Price</h5>
+                        <h:panelGrid columns="1" style="display: block; text-align: center;">
+                            <p:outputLabel value="Minimum Price: "/>
+                            <p:inputNumber value="#{publicListingController.filterPriceMin}"
+                                           decimalPlaces="0"
+                                           thousandSeparator=","
+                                           decimalSeparator="."
+                                           prefix="$"
+                                           locale="en_US" />
+                            <p:outputLabel value="Maximum Price: "/>
+                            <p:inputNumber value="#{publicListingController.filterPriceMax}"
+                                           decimalPlaces="0"
+                                           thousandSeparator=","
+                                           decimalSeparator="."
+                                           prefix="$"
+                                           locale="en_US" />
+                        </h:panelGrid>
+                        <h:panelGroup>
+                            <br /><br />
+                            <div align="center">
+                                <!-- Filter button -->
+                                <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                                 ajax="false" action="#{publicListingController.refreshFilter}" />
+
+                            </div>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                        <h5 style="margin-bottom: 10px;">Distance</h5>
+                        <h:panelGrid columns="1" style="display: block; text-align: center;">
+                            <p:outputLabel value="Maximum Distance: "/>
+                            <p:inputNumber id="maxDistance" value="#{publicListingController.maxDistance}"
+                                           decimalPlaces="0" thousandSeparator=","
+                                           required="true" requiredMessage="Maximum Distance is required!"/>
+
+                        </h:panelGrid>
+                        <h:panelGroup>
+                            <br /><br />
+                            <div align="center">
+                            <!-- Filter button -->
+                            <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                             ajax="false" action="#{publicListingController.filterByDistance}" />
+                            </div>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                        <h5 style="margin-bottom: 10px;">Relaese Date</h5>
+                        <h:panelGrid columns="2" cellpadding="5">
+                            <p:outputLabel value="Start Date:" for="minDate"/>
+                            <p:datePicker id="minDate"
+                                          value="#{publicListingController.filterDateFirst}"
+                                          pattern="yyyy-MM-dd"
+                                          showIcon="true" />
+                            <p:outputLabel value="End Date:" for="maxDate"/>
+                            <p:datePicker id="maxDate"
+                                          value="#{publicListingController.filterDateLast}"
+                                          pattern="yyyy-MM-dd"
+                                          showIcon="true" />
+                        </h:panelGrid>
+                        <h:panelGroup>
+                            <br /><br />
+                            <div align="center">
+                                <!-- Filter button -->
+                                <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                                 ajax="false" action="#{publicListingController.filterDate}" />
+                            </div>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                </h:panelGroup>
+                <div style="margin-top: 10px; text-align: center;">
+                    <p:commandButton value="Reset Filters"
+                                     action="#{publicListingController.resetFilter}"
+                                     update="ListsDataViewForm"
+                                     icon="pi pi-refresh"
+                                     styleClass="ui-button-secondary"/>
+                </div>
+
+
                 <p:dataView value="#{publicListingController.listOfListings}"
                             var="aList"
                             rows="6"
@@ -36,7 +154,7 @@
                             style="width:100%">
 
                     <f:facet name="header">
-                        <h:outputText value="Public Listings"/>
+                        <h:outputText value="Public Listings"/> <br/>
                     </f:facet>
 
                     <p:dataViewGridItem>
@@ -48,22 +166,28 @@
                                          alt="Listing Image" width="100px"/>
                                 </td>
                                 <td width="180" align="left">
-                                    <!-- List Name -->
-                                    <h:outputText value="#{aList.itemName}"/>
+                                    <!-- List Name/ Brand/ Price/ Category -->
+                                    <h:outputText value="#{aList.itemName}" style="font-weight: bold; font-size: 32px;" /> <br/>
+                                    <h:outputText value="#{aList.brand}"/> <br/>
+                                    <h:outputText value="#{aList.price}" styleClass="product-price">
+                                        <f:convertNumber currencySymbol="$" type="currency"/>
+                                    </h:outputText> <br/>
+                                    <i class="pi pi-tag product-category-icon"></i>
+                                    <h:outputText value="#{aList.category}" />
+
                                 </td>
-                                <td width="20" align="right">
+                                <td width="30" align="right">
                                     <!-- VIEW button -->
                                     <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
                                     <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
-                                                     title="View List"
+                                                     value="View Item"
                                                      actionListener="#{publicListingController.setSelected(aList)}"
                                                      update=":ListViewDlg"
                                                      oncomplete="PF('ListViewDialog').show()"/>
-                                    <p:commandButton icon="fas fa-plus" styleClass="rounded-button ui-button-filled"
-                                                     title="Add to Favoirites"
+                                    <p:commandButton icon="pi pi-shopping-cart"
+                                                     value ="Add to Cart"
                                                      action="#{publicListingController.addToCart(aList)}"
-                                                     update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
-                                    />
+                                                     update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"/>
                                 </td>
                             </tr>
                             </tbody>
@@ -72,26 +196,32 @@
 
                     <p:dataViewListItem>
                         <div align="center" style="display:inline-block; margin-bottom: 20px; background-color: oldlace;">
-                            <div align="left" style="width:100px; vertical-align: top; display: inline-block;">
+                            <div align="left" style="width:100px; vertical-align: center; display: inline-block;">
                                 <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
                                      alt="Listing Image" width="100px"/>
                             </div>
                             <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
-                                <h:outputText value="#{aList.itemName}"/>
+                                <!-- List Name/ Brand/ Price/ Category -->
+                                <h:outputText value="#{aList.itemName}" style="font-weight: bold; font-size: 32px;" /> <br/>
+                                <h:outputText value="#{aList.brand}"/> <br/>
+                                <h:outputText value="#{aList.price}" styleClass="product-price">
+                                    <f:convertNumber currencySymbol="$" type="currency"/>
+                                </h:outputText> <br/>
+                                <i class="pi pi-tag product-category-icon"></i>
+                                <h:outputText value="#{aList.category}" />
                             </div>
-                            <div align="right" style="width:20px; vertical-align: top; display:inline-block; margin-left: 20px;">
+                            <div align="right" style="width:30px; vertical-align: top; display:inline-block;">
                                 <!-- VIEW button -->
                                 <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
                                 <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
-                                                 title="View List"
+                                                 value="View Item"
                                                  actionListener="#{publicListingController.setSelected(aList)}"
                                                  update=":ListViewDlg"
                                                  oncomplete="PF('ListViewDialog').show()"/>
-                                <p:commandButton icon="fas fa-plus" styleClass="rounded-button ui-button-filled"
-                                                 title="Add to Favoirites"
+                                <p:commandButton icon="pi pi-shopping-cart"
+                                                 value ="Add to Cart"
                                                  action="#{publicListingController.addToCart(aList)}"
-                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
-                                />
+                                                 update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"/>
                             </div>
                         </div>
                     </p:dataViewListItem>

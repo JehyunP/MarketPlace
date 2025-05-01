@@ -28,6 +28,14 @@ import java.util.Date;
     @NamedQuery(name = "Listing.findAll", query = "SELECT u FROM Listing u")
         , @NamedQuery(name = "Listing.findUserFilesByUserId", query = "SELECT u FROM Listing u WHERE u.userId.id = :userId")
         , @NamedQuery(name = "Listing.findPublicListings", query = "SELECT u FROM Listing u WHERE u.isPublic")
+        , @NamedQuery(name = "Listing.findListByCategory", query = "SELECT u from Listing u where u.isPublic and u.category in :category")
+        , @NamedQuery(name = "Listing.findAllBrand", query = "SELECT DISTINCT u.brand FROM Listing u WHERE u.isPublic and u.brand IS NOT NULL ORDER BY u.brand ")
+        , @NamedQuery(name = "Listing.findListsByBrand", query = "SELECT u from Listing u where u.isPublic and u.brand in :brand")
+        , @NamedQuery(name = "Listing.findListsByPrice", query = "select u from Listing u where u.isPublic and u.price >= :minPrice and u.price < :maxPrice")
+        , @NamedQuery(name = "Listing.findListsByDate", query = "Select u from Listing u where u.dateListed >= :minDate and u.dateListed <= :maxDate and u.isPublic")
+        , @NamedQuery(name = "Listing.findSearchStringAll", query = "select u from Listing u where u.isPublic and u.keywords in :keywords")
+        , @NamedQuery(name = "Listing.findSearchStringCategory", query = "select u from Listing u where u.isPublic and u.keywords in :keywords and u.category in :category")
+
 })
 
 public class Listing implements Serializable {
@@ -146,6 +154,8 @@ public class Listing implements Serializable {
     @NotNull
     @Column(name = "public")
     private Boolean isPublic;
+
+
 
     //====================
     // Constructor Methods
@@ -283,6 +293,8 @@ public class Listing implements Serializable {
     public void setCategory(String category) {
         this.category = category;
     }
+
+
 
     /*
      ****************************************
