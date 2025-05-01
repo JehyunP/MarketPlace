@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  - Created by Walter Pereira Cruz on 2025.4.21
+  - Copyright © 2025 Walter Pereira Cruz. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="/template/siteTemplate.xhtml">
+    <ui:define name="title">
+        <!-- Set the page title -->
+        <h:outputText value="Search Ebay Items by Name" />
+    </ui:define>
+
+    <ui:define name="editableContent">
+        <h:form id="searchByNameForm">
+            <div align="center"  style="width: 50%; margin: auto">
+                <h1>Search Ebay Listings by Name</h1>
+                <br/>
+                <h:panelGroup styleClass="ui-panel ui-widget ui-widget-content">
+                    <div class="ui-panel-content ui-widget-content">
+                        <div align="center">
+                            <br/>
+                            <h:outputText value="Enter Item Name to Search:" style="color: #495057"/>
+                            <br/>
+                            <br/>
+                            <p:inputText value="#{ebayApiSearchController.searchQuery}" required="true" requiredMessage="Enter a Search Query" style="width: 400px" styleClass="ui-inputfield ui-widget"/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <p:commandButton id="parseButton" value="Search" icon="fas fa-magnifying-glass" styleClass="rounded-button"
+                                             actionListener="#{ebayApiSearchController.fetchListOfItems(ebayApiSearchController.searchQuery,0)}"
+                                             oncomplete="window.location = '/MarketPlace-Team11/apiSearch/nameRes.xhtml';" process="@form" update="@none"/>
+                            <br/><br/>
+                        </div>
+                    </div>
+
+                </h:panelGroup>
+                <br/><br/>
+
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>
