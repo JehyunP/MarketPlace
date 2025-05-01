@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+   <!--
+    ============================================================
+    |  Clicking the Location Icon displays this Dialog window  |
+    |  for the user to update location.                        |
+    ============================================================
+    -->
+   <p:dialog id="LocationDlg" widgetVar="LocationDialog"
+             modal="true" position="center" appendTo="@(body)"
+             showEffect="slide" hideEffect="fade" responsive="true">
+
+      <h:form id="locationForm">
+         <p:panel style="margin-bottom: 1em">
+            <p:inputText id="inputAddress" value="#{mapController.addressString}"
+                         placeholder="Insert New Address" style="width: 400px"/>
+            <p:commandButton value="Search" action="#{mapController.searchNewLocation}"
+                             update="locationForm map" icon="fa-solid fa-search"
+                             style="margin-left: 0.5em"/>
+            <br/>
+            <p:commandButton value="Reset" action="#{mapController.init}"
+                             update="locationForm map" icon="fas fa-location-arrow"/>
+         </p:panel>
+
+         <p:gmap id="map" type="ROADMAP"
+                 center="#{mapController.center.lat}, #{mapController.center.lng}"
+                 zoom="9"
+                 model="#{mapController.mapModel}"
+                 style="width:600px; height:400px"
+                 widgetVar="gMap"/>
+
+         <h:panelGroup>
+            <div align="center">
+               <br/><br/>
+               <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                                onclick="PF('LocationDialog').hide()"/>
+            </div>
+         </h:panelGroup>
+      </h:form>
+   </p:dialog>
+
+</ui:composition>
+</html>

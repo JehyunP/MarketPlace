@@ -42,6 +42,7 @@ siteTemplate for the entire site, achieving great maintainability.
             <p:inputText value="#{dataController.searchString}" placeholder="Search..." style="width: 500px; margin-right: 5px;" />
             <p:commandButton icon="fa-solid fa-magnifying-glass" action="#{dataController.performSearch()}" style="background-color: #f4c065; border: none"/>
 
+
             <!-- Right Side Icons -->
             <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto;">
                 <div style="padding-right:10px">
@@ -58,6 +59,7 @@ siteTemplate for the entire site, achieving great maintainability.
                                 &nbsp;My Account
                             </p:menuitem>
 
+
                             <p:menuitem value="Sign Out" action="#{userController.logout()}" icon="fas fa-sign-out-alt" />
                         </c:if>
 
@@ -67,14 +69,43 @@ siteTemplate for the entire site, achieving great maintainability.
                             <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
                         </c:if>
 
+
                     </p:menu>
                 </div>
             </h:panelGroup>
-        </h:panelGroup>
+                <!-- Right Side Icons -->
+                <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto;">
 
-
-
-    </h:form>
-</ui:composition>
-<!-- Do not enter tags before the composition line since they are ignored by JSF -->
+                    <h:link outcome="/publicList/DataView" style="color: inherit;" title="Public Listings">
+                        <i class="fa-solid fa-shop" style = "font-size: 24px;"/>
+                    </h:link>
+                    <c:if test="#{userController.userIsSignedIn() == true}">
+                        <h:link outcome="/userList/UserListings" style="color: inherit;" title="My Listings">
+                            <i class="fas fa-hand-holding-usd" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+                    <h:link outcome="/userCart/DataView" style="color: inherit;" title="My Cart">
+                        <i class="fa-solid fa-cart-shopping" style = "font-size: 24px;"/>
+                    </h:link>
+                    <p:commandLink onclick="PF('LocationDialog').show(); return false;" style="color: inherit;">
+                        <i class="fa-solid fa-location-dot" style="font-size: 24px;" />
+                    </p:commandLink>
+                    <!-- If User has log into web -> show User information -->
+                    <c:if test="#{userController.userIsSignedIn() == true}">
+                        <h:link outcome="/userAccount/Profile" style="color: inherit;" title="My Profile">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+                    <!-- If User didnt log in -> move to login Page -->
+                    <c:if test="#{userController.userIsSignedIn() == false}">
+                        <h:link outcome="/signIn/SignIn" style="color: inherit;" title="Sign In">
+                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                        </h:link>
+                    </c:if>
+                </h:panelGroup>
+            </h:panelGroup>
+        </h:form>
+        <ui:include src="/location/Location.xhtml"/>
+    </ui:composition>
+    <!-- Do not enter tags before the composition line since they are ignored by JSF -->
 </html>

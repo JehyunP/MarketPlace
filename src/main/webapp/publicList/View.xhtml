@@ -29,6 +29,13 @@
             <div align="center">
                 <br/><br/>
                 <h:panelGroup id="display">
+
+                    <p:carousel value="#{publicListingController.listingPhotos(publicListingController.selected.id)}"
+                                var="photoUrl" numVisible="1" circular="true" autoPlay="true"
+                                transitionInterval="4000" style="max-width: 80%; margin: 20px auto;">
+
+                        <p:graphicImage value="#{photoUrl}" style="width: 100%; display: block; margin: auto; max-height: 300px; object-fit: contain;"/>
+                    </p:carousel>
                     <table border="1" align="center" cellpadding="5" cellspacing="0">
                         <tbody>
                         <tr>

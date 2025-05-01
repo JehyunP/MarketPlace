@@ -73,6 +73,7 @@ public class Listing implements Serializable {
     @Column(name = "price", precision = 9, scale = 2)
     private BigDecimal price;
 
+
     // address1 VARCHAR(128) NOT NULL
     @Basic(optional = false)
     @NotNull
@@ -257,6 +258,7 @@ public class Listing implements Serializable {
     public void setDateListed(Date dateListed) {
         this.dateListed = dateListed;
     }
+
 
     public BigDecimal getPrice() {
         return price;
