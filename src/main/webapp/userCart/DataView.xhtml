@@ -50,17 +50,29 @@
                                              alt="Listing Image" width="100px"/>
                                     </td>
                                     <td width="180" align="left">
-                                        <!-- List Name -->
-                                        <h:outputText value="#{aList.itemName}"/>
+                                        <!-- List Name/ Brand/ Price/ Category -->
+                                        <h:outputText value="#{aList.itemName}" style="font-weight: bold;" /> <br/>
+                                        <h:outputText value="#{aList.brand}"/> <br/>
+                                        <h:outputText value="#{aList.price}" styleClass="product-price">
+                                            <f:convertNumber currencySymbol="$" type="currency"/>
+                                        </h:outputText> <br/>
+                                            <i class="pi pi-tag product-category-icon"></i>
+                                        <h:outputText value="#{aList.category}" />
+
                                     </td>
-                                    <td width="20" align="right">
+                                    <td width="30" align="right">
                                         <!-- VIEW button -->
                                         <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
                                         <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
-                                                         title="View List"
+                                                         value="View Item"
                                                          actionListener="#{publicListingController.setSelected(aList)}"
                                                          update=":ListViewDlg"
                                                          oncomplete="PF('ListViewDialog').show()"/>
+                                        &nbsp;
+                                        <p:commandButton icon="pi pi-shopping-cart"
+                                                         value ="Add to Cart"
+                                                         action="#{publicListingController.addToCart(aList)}"
+                                                         update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"/>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -68,22 +80,31 @@
                         </p:dataViewGridItem>
 
                         <p:dataViewListItem>
-                            <div align="center" style="display: flex; width: 370px; align-items: center;justify-content: space-between;margin-bottom: 20px; background-color: oldlace;padding: 10px; /">
-                                <div align="left" style="width:100px; vertical-align: top; display: inline-block; flex-shrink: 0;">
+                            <div align="center" style="display: flex; width: 370px; align-items: center;justify-content: space-between;margin-bottom: 20px; background-color: oldlace;padding: 10px;">
+                                <div align="left" style="width:100px; vertical-align: center; display: inline-block;flex-shrink: 0;">
                                     <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
                                          alt="Listing Image" width="100px"/>
                                 </div>
                                 <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
-                                    <h:outputText value="#{aList.itemName}"/>
+                                    <!-- List Name/ Brand/ Price/ Category -->
+                                    <h:outputText value="#{aList.itemName}" style="font-weight: bold; " /> <br/>
+                                    <h:outputText value="#{aList.brand}"/> <br/>
+                                    <h:outputText value="#{aList.price}" styleClass="product-price">
+                                        <f:convertNumber currencySymbol="$" type="currency"/>
+                                    </h:outputText> <br/>
+                                        <i class="pi pi-tag product-category-icon"></i>
+                                    <h:outputText value="#{aList.category}" />
                                 </div>
                                 <div align="right" style="width:50px; vertical-align: middle; display:inline-block; margin-right: 20px;flex-shrink: 0; text-align: right;">
                                     <!-- VIEW button -->
                                     <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
                                     <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
-                                                     title="View List"
+                                                     value="View Item"
                                                      actionListener="#{publicListingController.setSelected(aList)}"
                                                      update=":ListViewDlg"
                                                      oncomplete="PF('ListViewDialog').show()"/>
+                                    &nbsp;
+
                                 </div>
                             </div>
                         </p:dataViewListItem>

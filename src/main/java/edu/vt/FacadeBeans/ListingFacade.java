@@ -106,6 +106,7 @@ public class ListingFacade extends AbstractFacade<Listing> {
     }
 
     public List<Listing> findListingsBySearchStringAll(String keywords) {
+        keywords = "%"+keywords+"%";
         return entityManager.createNamedQuery("Listing.findSearchStringAll")
                 .setParameter("keywords", keywords)
                 .getResultList();

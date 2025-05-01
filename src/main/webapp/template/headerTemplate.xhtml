@@ -22,86 +22,88 @@ siteTemplate for the entire site, achieving great maintainability.
 -->
 
 <!-- Do not enter tags before the composition line since they are ignored by JSF -->
-<ui:composition>
-    <h:form>
-        <h:panelGroup layout="block" style="display: flex; justify-content: center; align-items: center; padding: 10px; background-color: #9EA0AA;">
-            <!-- Logo -->
-            <!-- Use EL to reference the image file since it will be accessed from all UI pages -->
-            <h:link outcome="/index" style="color: inherit">
-                <i class="fa-solid fa-shop" style="font-size: 80px; margin-left: 30px"/>
-            </h:link>
+    <ui:composition>
+        <h:form>
+            <h:panelGroup layout="block" style="display: flex; justify-content: center; align-items: center; padding: 10px; background-color: #9EA0AA;">
+                <!-- Logo -->
+                <!-- Use EL to reference the image file since it will be accessed from all UI pages -->
+                <h:link outcome="/index" style="color: inherit">
+                    <i class="fa-solid fa-shop" style="font-size: 80px; margin-left: 30px"/>
+                </h:link>
 
-            <!-- Category Dropdown -->
-            <p:selectOneMenu value="#{searchController.searchCategory}" style="margin-right: 5px; margin-left: 400px">
-                <f:selectItem itemLabel="All" itemValue="all" />
-                <f:selectItems value="#{searchController.categories}"
-                               var = "category" itemLabel="#{category}" itemValue="#{category}" />
-            </p:selectOneMenu>
+                <!-- Category Dropdown -->
+                <p:selectOneMenu value="#{searchController.searchCategory}" style="margin-right: 5px; margin-left: 400px">
+                    <f:selectItem itemLabel="All" itemValue="all" />
+                    <f:selectItems value="#{searchController.categories}"
+                                   var = "category" itemLabel="#{category}" itemValue="#{category}" />
+                </p:selectOneMenu>
 
-            <!-- Search Bar -->
-            <p:inputText value="#{searchController.searchString}" placeholder="Search..." style="width: 500px; margin-right: 5px;" />
-            <p:commandButton icon="fa-solid fa-magnifying-glass" action="#{searchController.performSearch()}" style="background-color: #f4c065; border: none"/>
-
-
-            <!-- Right Side Icons -->
-            <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto;">
-                <div style="padding-right:10px">
-                    <p:commandButton id="dynaButton" value="Menu" type="button" icon="pi pi-bars"/>
-                    <p:menu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
-                        <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
-                        <p:menuitem value="Ebay Search" outcome="/apiSearch/name" icon="fas fa-star"/>
-                        <!-- Menu Options IF a User is Signed In -->
-                        <c:if test="#{userController.userIsSignedIn() == true}">
-                            <p:menuitem value="Listings" outcome="/publicList/DataView" icon="fas fa-list" />
-                            <p:menuitem value="My Listings" outcome="/userList/UserListings" icon="fas fa-list" />
-                            <p:menuitem outcome="/userAccount/Profile">
-                                <p:graphicImage cache="false" styleClass="smallProfilePhoto" value="#{userController.userPhoto()}" />
-                                &nbsp;My Account
-                            </p:menuitem>
+                <!-- Search Bar -->
+                <p:inputText value="#{searchController.searchString}" placeholder="Search..." style="width: 500px; margin-right: 5px;" />
+                <p:commandButton icon="fa-solid fa-magnifying-glass" action="#{searchController.performSearch()}" style="background-color: #f4c065; border: none"/>
 
 
-                            <p:menuitem value="Sign Out" action="#{userController.logout()}" icon="fas fa-sign-out-alt" />
-                        </c:if>
-
-                        <!-- Menu Options IF No User is Signed In -->
-                        <c:if test="#{userController.userIsSignedIn() == false}">
-                            <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt" />
-                            <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
-                        </c:if>
-
-
-                    </p:menu>
-                </div>
-            </h:panelGroup>
                 <!-- Right Side Icons -->
                 <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto;">
 
+                </h:panelGroup>
+                <!-- Right Side Icons -->
+                <h:panelGroup layout="block" style="display: flex; gap: 10px; margin-left: auto; align-items: center;">
+
                     <h:link outcome="/publicList/DataView" style="color: inherit;" title="Public Listings">
-                        <i class="fa-solid fa-shop" style = "font-size: 24px;"/>
+                        <i class="fa-solid fa-shop" style = "font-size: 24px; vertical-align: middle;"/>
                     </h:link>
                     <c:if test="#{userController.userIsSignedIn() == true}">
                         <h:link outcome="/userList/UserListings" style="color: inherit;" title="My Listings">
-                            <i class="fas fa-hand-holding-usd" style = "font-size: 24px;"/>
+                            <i class="fas fa-hand-holding-usd" style = "font-size: 24px; vertical-align: middle;"/>
+                        </h:link>
+
+                        <h:link outcome="/userCart/DataView" style="color: inherit;" title="My Cart">
+                            <i class="fa-solid fa-cart-shopping" style = "font-size: 24px; vertical-align: middle;"/>
                         </h:link>
                     </c:if>
-                    <h:link outcome="/userCart/DataView" style="color: inherit;" title="My Cart">
-                        <i class="fa-solid fa-cart-shopping" style = "font-size: 24px;"/>
-                    </h:link>
                     <p:commandLink onclick="PF('LocationDialog').show(); return false;" style="color: inherit;">
-                        <i class="fa-solid fa-location-dot" style="font-size: 24px;" />
+                        <i class="fa-solid fa-location-dot" style="font-size: 24px; vertical-align: middle;" />
                     </p:commandLink>
                     <!-- If User has log into web -> show User information -->
                     <c:if test="#{userController.userIsSignedIn() == true}">
                         <h:link outcome="/userAccount/Profile" style="color: inherit;" title="My Profile">
-                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                            <i class="fa-solid fa-user" style = "font-size: 24px; vertical-align: middle;"/>
                         </h:link>
                     </c:if>
                     <!-- If User didnt log in -> move to login Page -->
                     <c:if test="#{userController.userIsSignedIn() == false}">
                         <h:link outcome="/signIn/SignIn" style="color: inherit;" title="Sign In">
-                            <i class="fa-solid fa-user" style = "font-size: 24px;"/>
+                            <i class="fa-solid fa-user" style = "font-size: 24px; vertical-align: middle;"/>
                         </h:link>
                     </c:if>
+                    <div style="padding-right:10px">
+                        <p:commandButton id="dynaButton" value="Menu" type="button" icon="pi pi-bars"/>
+                        <p:menu overlay="true" trigger="dynaButton" my="left top" at="left bottom">
+                            <p:menuitem value="Home" outcome="/index" icon="fas fa-home"/>
+                            <p:menuitem value="Ebay Search" outcome="/apiSearch/name" icon="fas fa-star"/>
+                            <!-- Menu Options IF a User is Signed In -->
+                            <c:if test="#{userController.userIsSignedIn() == true}">
+                                <p:menuitem value="Listings" outcome="/publicList/DataView" icon="fas fa-list" />
+                                <p:menuitem value="My Listings" outcome="/userList/UserListings" icon="fas fa-list" />
+                                <p:menuitem outcome="/userAccount/Profile">
+                                    <p:graphicImage cache="false" styleClass="smallProfilePhoto" value="#{userController.userPhoto()}" />
+                                    &nbsp;My Account
+                                </p:menuitem>
+
+
+                                <p:menuitem value="Sign Out" action="#{userController.logout()}" icon="fas fa-sign-out-alt" />
+                            </c:if>
+
+                            <!-- Menu Options IF No User is Signed In -->
+                            <c:if test="#{userController.userIsSignedIn() == false}">
+                                <p:menuitem value="Sign In" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt" />
+                                <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
+                            </c:if>
+
+
+                        </p:menu>
+                    </div>
                 </h:panelGroup>
             </h:panelGroup>
         </h:form>

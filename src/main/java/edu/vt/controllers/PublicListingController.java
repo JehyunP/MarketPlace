@@ -41,11 +41,11 @@ public class PublicListingController implements Serializable {
     private List<Listing> myCart = new ArrayList<>();
     private String[] categories = Constants.CATEGORIES;
 
-    private String filterCategory;
+    private String filterCategory = "all";
     private String filterBrand;
-    private double filterPriceMin;
-    private double filterPriceMax;
-    private double maxDistance;
+    private double filterPriceMin = Double.MIN_VALUE;
+    private double filterPriceMax = Double.MAX_VALUE;
+    private double maxDistance  = Double.MAX_VALUE;
     private Date filterDateFirst;
     private Date filterDateLast;
 
@@ -100,6 +100,14 @@ public class PublicListingController implements Serializable {
 
     public List<Listing> getSearchItems()
     {
+        getListOfListings();
+        if (searchItems == null) {
+            searchItems = listingFacade.findPublicListings();
+
+            // Sort the listOfListings objects with respect to video title property in alphabetical order
+            searchItems.sort(Comparator.comparing(Listing::getKeywords));
+        }
+
         return searchItems;
     }
 
@@ -396,7 +404,7 @@ public class PublicListingController implements Serializable {
 
 
     public void resetFilter() {
-        filterCategory = null;
+        filterCategory = "all";
         filterBrand = null;
         filterPriceMin = Double.MIN_VALUE;
         filterPriceMax = Double.MAX_VALUE;
@@ -405,12 +413,15 @@ public class PublicListingController implements Serializable {
         filterDateLast = null;
 
         listOfListings = listingFacade.findPublicListings();
+        searchItems = listOfListings;
     }
 
     public void refreshFilter() {
+        System.out.print(filterCategory);
+        System.out.println("inside refreshFilter");
         List<Listing> allListings = listingFacade.findPublicListings();
 
-        if (filterCategory != null && !filterCategory.isEmpty()) {
+        if (filterCategory != null && !filterCategory.isEmpty() && !filterCategory.equals("all")) {
             allListings.removeIf(l -> !filterCategory.equals(l.getCategory()));
         }
 
@@ -426,7 +437,7 @@ public class PublicListingController implements Serializable {
                     price.compareTo(BigDecimal.valueOf(filterPriceMax)) > 0;
         });
 
-        listOfListings = allListings;
+        searchItems = allListings;
     }
 
     public List<String> getBrands() {
@@ -463,7 +474,7 @@ public class PublicListingController implements Serializable {
             }
         }
 
-        listOfListings = filtered;
+        searchItems = filtered;
     }
 
     public String getFullAddress(Listing listing) {
@@ -491,7 +502,7 @@ public class PublicListingController implements Serializable {
         if(filterDateFirst == null || filterDateLast == null){
             listOfListings = listingFacade.findPublicListings();
         }
-        listOfListings = listingFacade.findListingsByDate(filterDateFirst, filterDateLast);
+        searchItems = listingFacade.findListingsByDate(filterDateFirst, filterDateLast);
     }
 
 }

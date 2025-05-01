@@ -29,16 +29,16 @@ public class SearchController implements Serializable {
     // Instance Variables
     private List<Listing> listFromSearch = null;
     private String searchString;
-    private String searchCategory;
+    private String searchCategory = "all";
     private Listing selected;
     private List<Listing> myCart = new ArrayList<>();
     private String[] categories = Constants.CATEGORIES;
 
     private String filterCategory;
     private String filterBrand;
-    private double filterPriceMin;
-    private double filterPriceMax;
-    private double maxDistance;
+    private double filterPriceMin = Double.MIN_VALUE;
+    private double filterPriceMax = Double.MAX_VALUE;
+    private double maxDistance  = Double.MAX_VALUE;
     private Date filterDateFirst;
     private Date filterDateLast;
 
@@ -191,7 +191,7 @@ public class SearchController implements Serializable {
     }
 
     public void resetFilter() {
-        filterCategory = null;
+        filterCategory = "all";
         filterBrand = null;
         filterPriceMin = Double.MIN_VALUE;
         filterPriceMax = Double.MAX_VALUE;
@@ -205,7 +205,7 @@ public class SearchController implements Serializable {
     public void refreshFilter() {
         List<Listing> allListings = listingFacade.findPublicListings();
 
-        if (filterCategory != null && !filterCategory.isEmpty()) {
+        if (filterCategory != null && !filterCategory.isEmpty() && !filterCategory.equals("all")) {
             allListings.removeIf(l -> !filterCategory.equals(l.getCategory()));
         }
 

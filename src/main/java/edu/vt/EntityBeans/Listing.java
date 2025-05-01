@@ -33,7 +33,7 @@ import java.util.Date;
         , @NamedQuery(name = "Listing.findListsByBrand", query = "SELECT u from Listing u where u.isPublic and u.brand in :brand")
         , @NamedQuery(name = "Listing.findListsByPrice", query = "select u from Listing u where u.isPublic and u.price >= :minPrice and u.price < :maxPrice")
         , @NamedQuery(name = "Listing.findListsByDate", query = "Select u from Listing u where u.dateListed >= :minDate and u.dateListed <= :maxDate and u.isPublic")
-        , @NamedQuery(name = "Listing.findSearchStringAll", query = "select u from Listing u where u.isPublic and u.keywords in :keywords")
+        , @NamedQuery(name = "Listing.findSearchStringAll", query = "select u from Listing u where u.isPublic and (u.keywords like :keywords or u.itemName like :keywords or u.description like :keywords or u.brand like :keywords )")
         , @NamedQuery(name = "Listing.findSearchStringCategory", query = "select u from Listing u where u.isPublic and u.keywords in :keywords and u.category in :category")
 
 })
