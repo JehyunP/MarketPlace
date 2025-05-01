@@ -41,12 +41,12 @@
                                      first="#{listingPhotoController.selectedRowNumber}">
 
                             <p:ajax event="rowSelect"
-                                    update="uploadButton downloadButton deleteButton displayButton">
+                                    update="uploadButton downloadButton deleteButton displayButton backgroundButton">
                                     #{listingPhotoController.setSelectedRowNumber(rowNumber)};
                             </p:ajax>
 
                             <p:ajax event="rowUnselect"
-                                    update="uploadButton downloadButton deleteButton displayButton"/>
+                                    update="uploadButton downloadButton deleteButton displayButton backgroundButton"/>
 
                             <!--
                             =========================================================================
@@ -178,7 +178,18 @@
                                     ************************************************
                                     -->
                                     &nbsp;
-
+                                    <!--
+                                    ================================
+                                    |  background api Button    |
+                                    ================================
+                                    -->
+                                    <p:commandButton id="backgroundButton" value="Background" icon="fas fa-magnifying-glass" styleClass="rounded-button"
+                                                     ajax="false" action="#{listingPhotoController.background()}"
+                                                     disabled="#{empty listingPhotoController.selected}">
+                                        <p:confirm header="Background Removal Confirmation"
+                                                   message="Are you sure you want to permanently remove the background from the image?"/>
+                                    </p:commandButton>
+                                    &nbsp;
                                     <!--
                                     ================================
                                     |  back Button    |

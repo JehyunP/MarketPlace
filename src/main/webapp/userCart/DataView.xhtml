@@ -9,7 +9,8 @@
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="jakarta.tags.core">
 
 <!-- Do not enter tags before the composition line since they are ignored by JSF -->
 
@@ -22,36 +23,60 @@
 
     <!-- Create the content for this page below -->
     <ui:define name="editableContent">
-        <div align="center">
-            <h:form id="ListsDataViewForm">
-                <p:dataView value="#{publicListingController.myCart}"
-                            var="aList"
-                            rows="6"
-                            paginator="true"
-                            rowsPerPageTemplate="3,6,9,12,15,18,21"
-                            paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                            pageLinks="5"
-                            layout="list"
-                            gridIcon="pi pi-th-large" listIcon="pi pi-bars"
-                            style="width:100%">
+        <c:if test="#{userController.userIsSignedIn() == true}">
+            <div align="center">
+                <h:form id="ListsDataViewForm" >
+                    <p:dataView value="#{publicListingController.myCart}"
+                                var="aList"
+                                rows="6"
+                                paginator="true"
+                                rowsPerPageTemplate="3,6,9,12,15,18,21"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                pageLinks="5"
+                                layout="list"
+                                gridIcon="pi pi-th-large" listIcon="pi pi-bars"
+                                style="width:100%">
 
-                    <f:facet name="header">
-                        <h:outputText value="My Cart"/>
-                    </f:facet>
+                        <f:facet name="header">
+                            <h:outputText style="margin-left: 74px" value="My Cart"/>
+                        </f:facet>
 
-                    <p:dataViewGridItem>
-                        <table border="0" align="left" cellpadding="5" cellspacing="0" bgcolor="oldlace">
-                            <tbody>
-                            <tr>
-                                <td width="100" align="left">
+                        <p:dataViewGridItem>
+                            <table border="0" align="center" cellpadding="5" cellspacing="0" bgcolor="oldlace">
+                                <tbody>
+                                <tr>
+                                    <td width="100" align="left">
+                                        <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
+                                             alt="Listing Image" width="100px"/>
+                                    </td>
+                                    <td width="180" align="left">
+                                        <!-- List Name -->
+                                        <h:outputText value="#{aList.itemName}"/>
+                                    </td>
+                                    <td width="20" align="right">
+                                        <!-- VIEW button -->
+                                        <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
+                                        <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
+                                                         title="View List"
+                                                         actionListener="#{publicListingController.setSelected(aList)}"
+                                                         update=":ListViewDlg"
+                                                         oncomplete="PF('ListViewDialog').show()"/>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </p:dataViewGridItem>
+
+                        <p:dataViewListItem>
+                            <div align="center" style="display: flex; width: 370px; align-items: center;justify-content: space-between;margin-bottom: 20px; background-color: oldlace;padding: 10px; /">
+                                <div align="left" style="width:100px; vertical-align: top; display: inline-block; flex-shrink: 0;">
                                     <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
                                          alt="Listing Image" width="100px"/>
-                                </td>
-                                <td width="180" align="left">
-                                    <!-- List Name -->
+                                </div>
+                                <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
                                     <h:outputText value="#{aList.itemName}"/>
-                                </td>
-                                <td width="20" align="right">
+                                </div>
+                                <div align="right" style="width:50px; vertical-align: middle; display:inline-block; margin-right: 20px;flex-shrink: 0; text-align: right;">
                                     <!-- VIEW button -->
                                     <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
                                     <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
@@ -59,40 +84,22 @@
                                                      actionListener="#{publicListingController.setSelected(aList)}"
                                                      update=":ListViewDlg"
                                                      oncomplete="PF('ListViewDialog').show()"/>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </p:dataViewGridItem>
+                                </div>
+                            </div>
+                        </p:dataViewListItem>
 
-                    <p:dataViewListItem>
-                        <div align="center" style="display: flex; width: 370px; align-items: center;justify-content: space-between;margin-bottom: 20px; background-color: oldlace;padding: 10px; /">
-                            <div align="left" style="width:100px; vertical-align: top; display: inline-block; flex-shrink: 0;">
-                                <img src="#{publicListingController.listingPhotos(aList.id)[0]}"
-                                     alt="Listing Image" width="100px"/>
-                            </div>
-                            <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
-                                <h:outputText value="#{aList.itemName}"/>
-                            </div>
-                            <div align="right" style="width:50px; vertical-align: middle; display:inline-block; margin-right: 20px;flex-shrink: 0; text-align: right;">
-                                <!-- VIEW button -->
-                                <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
-                                <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
-                                                 title="View List"
-                                                 actionListener="#{publicListingController.setSelected(aList)}"
-                                                 update=":ListViewDlg"
-                                                 oncomplete="PF('ListViewDialog').show()"/>
-                            </div>
-                        </div>
-                    </p:dataViewListItem>
+                    </p:dataView>
+                </h:form>
+                <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-top: 10px">
+                    Total: $#{publicListingController.getTotal()}
+                </div>
 
-                </p:dataView>
-            </h:form>
-            <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-top: 10px">
-                Total: $#{publicListingController.getTotal()}
             </div>
+        </c:if>
+        <c:if test="#{userController.userIsSignedIn() == false}">
+            <div align="center"><h1>Cybercriminal Activity is Detected and Rejected!</h1></div>
+        </c:if>
 
-        </div>
 
         <ui:include src="/userCart/View.xhtml"/>
 

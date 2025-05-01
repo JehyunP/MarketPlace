@@ -81,7 +81,7 @@ CREATE TABLE Review
 CREATE TABLE ListingImage
 (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    extension ENUM('jpeg', 'jpg', 'png', 'gif') NOT NULL,
+    extension ENUM('jpeg', 'jpg', 'png', 'gif', 'webp') NOT NULL,
     photo_filename VARCHAR(255) NOT NULL,
     listing_id INT UNSIGNED NOT NULL,
     FOREIGN KEY (listing_id) REFERENCES Listing(id) ON DELETE CASCADE,
