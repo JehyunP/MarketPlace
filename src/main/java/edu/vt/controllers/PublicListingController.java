@@ -22,6 +22,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -324,8 +325,10 @@ public class PublicListingController implements Serializable {
         return listOfListingPhotos;
     }
 
-    public double getTotal(){
-        return myCart.stream().map(Listing::getPrice).reduce(0.0, Double::sum);
+    public BigDecimal getTotal(){
+        return myCart.stream()
+                .map(Listing::getPrice)        // returns BigDecimal
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     public void addToCart(Listing listing) {

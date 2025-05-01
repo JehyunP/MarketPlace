@@ -273,7 +273,7 @@ public class Listing implements Serializable {
     }
 
     public void setPublic(Boolean aPublic) {
-        isPublic = aPublic;
+        this.isPublic = aPublic;
     }
 
     public String getCategory() {
