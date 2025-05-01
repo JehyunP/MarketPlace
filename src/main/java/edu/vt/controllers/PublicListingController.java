@@ -64,12 +64,6 @@ public class PublicListingController implements Serializable {
     private ListingImageFacade listingPhotoFacade;
 
 
-    @Inject
-    private PrivateListingController uprivateListingController;
-
-    @Inject
-    private UserController userController;
-
     @Inject EmailController emailController;
 
     /*
@@ -78,12 +72,10 @@ public class PublicListingController implements Serializable {
     =========================
      */
     public List<Listing> getListOfListings() {
-        if (listOfListings == null) {
-            listOfListings = listingFacade.findPublicListings();
+        listOfListings = listingFacade.findPublicListings();
 
-            // Sort the listOfListings objects with respect to video title property in alphabetical order
-            listOfListings.sort(Comparator.comparing(Listing::getKeywords));
-        }
+        // Sort the listOfListings objects with respect to video title property in alphabetical order
+        listOfListings.sort(Comparator.comparing(Listing::getKeywords));
         return listOfListings;
     }
 

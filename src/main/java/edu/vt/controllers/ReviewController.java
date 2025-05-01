@@ -30,6 +30,9 @@ public class ReviewController implements Serializable {
 
     private Review selected;
 
+    @Inject
+    private ChartController chartController;
+
 
     @EJB
     private ReviewFacade reviewFacade;
@@ -61,6 +64,7 @@ public class ReviewController implements Serializable {
             // Sort the listOfListings objects with respect to video title property in alphabetical order
             listOfReviews.sort(Comparator.comparing(Review::getId));
         }
+
         return listOfReviews;
     }
 
@@ -102,19 +106,22 @@ public class ReviewController implements Serializable {
         return selected;
     }
 
-    public void create() {
-        chartController.createReviewsHistogramChart();
+    public String create() {
         Methods.preserveMessages();
         selected.setSellerId(userController.getSelectProfile());
         selected.setUserId(userController.getSignedInUser());
 
         persist(JsfUtil.PersistAction.CREATE,"Review was Successfully Created!");
 
+
         if (!JsfUtil.isValidationFailed()) {
             // No JSF validation error. The CREATE operation is successfully performed.
             selected = null;        // Remove selection
             listOfReviews = null;    // Invalidate listOfListings to trigger re-query.
         }
+
+        chartController.createReviewsHistogramChart();
+        return "/review/sellerPage?faces-redirect=true";
     }
 
     public String cancel() {

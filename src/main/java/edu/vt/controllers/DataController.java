@@ -22,8 +22,6 @@ public class DataController implements Serializable {
 
     // Location information -> default: User info
 
-    @Inject
-    private UserController userController;
 
 
     // Getter and Setter Methods

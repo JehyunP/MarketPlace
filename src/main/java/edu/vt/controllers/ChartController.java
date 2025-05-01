@@ -81,8 +81,6 @@ public class ChartController implements Serializable {
     object reference of the CountryFacade bean into the instance variable
     'countryFacade' after it is instantiated at runtime.
      */
-    @EJB
-    private ReviewFacade reviewFacade;
 
     /*
      *********************************

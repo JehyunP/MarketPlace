@@ -325,7 +325,7 @@ public class ListingPhotoController implements Serializable {
     }
 
     public void background() throws IOException {
-        String url = Constants.FILES_ABSOLUTE_PATH+selected.getPhotoFilename();
+        String url = Constants.FILES_URI+selected.getPhotoFilename();
         //System.out.println(base64Image);
         //binToFile(base64Image);
         HttpRequest request = HttpRequest.newBuilder()

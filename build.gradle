@@ -13,7 +13,7 @@ repositories {
     // flat filesystem directory containing the PrimeFaces JAR file
     flatDir {
         // For Mac or Linux. For Windows, start the path with C:
-        dirs '/Users/adp/IdeaProjects/MarketPlace-Team11/src/main/webapp/WEB-INF/lib'
+        dirs 'C:/Users/Tejas Navada/IdeaProjects/MarketPlace-Team11/src/main/webapp/WEB-INF/lib'
     }
 }
 

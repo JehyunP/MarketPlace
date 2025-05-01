@@ -41,7 +41,7 @@
                 <div align="center">
                     <!-- SAVE button -->
                     <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
-                                     ajax="false" actionListener="#{reviewController.create()}"
+                                     ajax="false" action="#{reviewController.create()}"
                                      update="display,:SellerProfileForm,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                      oncomplete="handleSubmit(args,'CreateReviewDialog');" />
                     &nbsp;
