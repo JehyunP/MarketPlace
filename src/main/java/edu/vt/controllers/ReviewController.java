@@ -58,12 +58,11 @@ public class ReviewController implements Serializable {
     }
 
     public List<Review> getListOfReviews() {
-        if (listOfReviews == null) {
-            listOfReviews = reviewFacade.findReviewBySeller(userController.getSelectProfile().getId());
+        
+        listOfReviews = reviewFacade.findReviewBySeller(userController.getSelectProfile().getId());
 
             // Sort the listOfListings objects with respect to video title property in alphabetical order
-            listOfReviews.sort(Comparator.comparing(Review::getId));
-        }
+        listOfReviews.sort(Comparator.comparing(Review::getId));
 
         return listOfReviews;
     }
