@@ -77,7 +77,7 @@ public class MapController implements Serializable {
     }
 
 
-    private LatLng geocodeAddress(String address) throws Exception {
+    public LatLng geocodeAddress(String address) throws Exception {
         String url = "https://maps.googleapis.com/maps/api/geocode/json?address=" +
                 URLEncoder.encode(address, StandardCharsets.UTF_8.name()) +
                 "&key=" + googleAPIKey;

@@ -20,9 +20,9 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.model.map.LatLng;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.logging.Level;
@@ -38,8 +38,18 @@ public class PublicListingController implements Serializable {
      */
     private List<Listing> listOfListings = null;
     private Listing selected;
-    private String idOfVideoToPlay;
     private List<Listing> myCart = new ArrayList<>();
+    private String[] categories = Constants.CATEGORIES;
+
+    private String filterCategory;
+    private String filterBrand;
+    private double filterPriceMin;
+    private double filterPriceMax;
+    private double maxDistance;
+    private Date filterDateFirst;
+    private Date filterDateLast;
+
+
 
     // searchItems = List of object references of video objects found in the search
     private List<Listing> searchItems = null;
@@ -49,8 +59,6 @@ public class PublicListingController implements Serializable {
     // searchString contains the character string the user entered for searching under the selected searchCategory
     private String searchString;
 
-    // Search type from 1 to 4
-    private Integer searchType;
 
     /*
     The @EJB annotation directs the EJB Container Manager to inject (store) the object reference of the
@@ -58,13 +66,15 @@ public class PublicListingController implements Serializable {
      */
     @EJB
     private ListingFacade listingFacade;
-
-
     @EJB
     private ListingImageFacade listingPhotoFacade;
 
 
-    @Inject EmailController emailController;
+    @Inject 
+    EmailController emailController;
+
+    @Inject
+    private MapController mapController;
 
     /*
     =========================
@@ -87,15 +97,11 @@ public class PublicListingController implements Serializable {
         this.selected = selected;
     }
 
-    public String getIdOfVideoToPlay() {
-        return idOfVideoToPlay;
+
+    public List<Listing> getSearchItems()
+    {
+        return searchItems;
     }
-
-    public void setIdOfVideoToPlay(String idOfVideoToPlay) {
-        this.idOfVideoToPlay = idOfVideoToPlay;
-    }
-
-
 
     public void setSearchItems(List<Listing> searchItems) {
         this.searchItems = searchItems;
@@ -117,13 +123,64 @@ public class PublicListingController implements Serializable {
         this.searchString = searchString;
     }
 
-    public Integer getSearchType() {
-        return searchType;
+
+    public String[] getCategories() {
+        return categories;
     }
 
-    public void setSearchType(Integer searchType) {
-        this.searchType = searchType;
+    public void setFilterCategory(String filterCategory) {
+        this.filterCategory = filterCategory;
     }
+    public String getFilterCategory() {
+        return filterCategory;
+    }
+
+    public void setFilterBrand(String filterBrand) {
+        this.filterBrand = filterBrand;
+    }
+    public String getFilterBrand() {
+        return filterBrand;
+    }
+
+    public void setFilterPriceMin(double filterPriceMin) {
+        this.filterPriceMin = filterPriceMin;
+    }
+    public void setFilterPriceMax(double filterPriceMax) {
+        this.filterPriceMax = filterPriceMax;
+    }
+
+    public double getFilterPriceMin() {
+        return filterPriceMin;
+    }
+
+    public double getFilterPriceMax() {
+        return filterPriceMax;
+    }
+
+    public double getMaxDistance() {
+        return maxDistance;
+    }
+
+    public void setMaxDistance(double maxDistance) {
+        this.maxDistance = maxDistance;
+    }
+
+    public Date getFilterDateFirst() {
+        return filterDateFirst;
+    }
+    public void setFilterDateFirst(Date filterDateFirst) {
+        this.filterDateFirst = filterDateFirst;
+    }
+
+    public Date getFilterDateLast() {
+        return filterDateLast;
+    }
+    public void setFilterDateLast(Date filterDateLast) {
+        this.filterDateLast = filterDateLast;
+    }
+
+
+
 
     /*
     ================
@@ -150,6 +207,8 @@ public class PublicListingController implements Serializable {
         selected = null;
         return "/publicList/DataView?faces-redirect=true";
     }
+
+
 
 
     /*
@@ -285,21 +344,6 @@ public class PublicListingController implements Serializable {
 
 
 
-    //==========================================================
-    // Set up the Search and display DatabaseSearchResults.xhtml
-    //==========================================================
-    public String search(Integer type) {
-        // Set search type given as input parameter
-        searchType = type;
-
-        // Unselect previously selected Recipe if any before showing the search results
-        selected = null;
-
-        // Invalidate list of search items to trigger re-query.
-        searchItems = null;
-
-        return "/databaseSearch/DatabaseSearchResults?faces-redirect=true";
-    }
 
 
     public String[] listingPhotos(Integer listingId) {
@@ -321,11 +365,7 @@ public class PublicListingController implements Serializable {
     }
 
     public double getTotal(){
-        return myCart.stream()
-                .map(Listing::getPrice)
-                .filter(Objects::nonNull)
-                .reduce(BigDecimal.ZERO, BigDecimal::add)
-                .doubleValue();
+        return myCart.stream().map(Listing::getPrice).filter(Objects::nonNull).reduce(BigDecimal.ZERO, BigDecimal::add).doubleValue();
     }
 
     public void addToCart(Listing listing) {
@@ -336,6 +376,7 @@ public class PublicListingController implements Serializable {
 
         JsfUtil.addSuccessMessage("Listing was successfully Added to Cart!");
 
+
     }
 
     public List<Listing> getMyCart() {
@@ -343,18 +384,114 @@ public class PublicListingController implements Serializable {
         return myCart;
     }
 
-    public String goToSendOffer() {
-        Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
-        User signedInUser = (User) sessionMap.get("user");
+    public String getListImage(Listing listing) {
+        List<ListingImage> photos = listingPhotoFacade.findListingPhotosByListingPrimaryKey(listing.getId());
 
-        emailController.setEmailTo(selected.getUserId().getEmail());
-        emailController.setEmailSubject("New MarketPlace offer from " + signedInUser.getFirstName() + " " + signedInUser.getLastName() + " for " + selected.getItemName());
-        emailController.setEmailCc(signedInUser.getEmail());
-        emailController.setEmailBody("Hello I am interested in buying your " + selected.getItemName() + " please contact me at " + signedInUser.getEmail());
+        if (photos == null || photos.isEmpty()) {
+            return Constants.FILES_URI + "defaultListingPhoto.jpg";
+        }
 
-        return "/publicList/SendOfferEmail?faces-redirect=true";
+        return photos.get(0).getFileUri();
     }
 
 
+    public void resetFilter() {
+        filterCategory = null;
+        filterBrand = null;
+        filterPriceMin = Double.MIN_VALUE;
+        filterPriceMax = Double.MAX_VALUE;
+        maxDistance = Double.MAX_VALUE;
+        filterDateFirst = null;
+        filterDateLast = null;
+
+        listOfListings = listingFacade.findPublicListings();
+    }
+
+    public void refreshFilter() {
+        List<Listing> allListings = listingFacade.findPublicListings();
+
+        if (filterCategory != null && !filterCategory.isEmpty()) {
+            allListings.removeIf(l -> !filterCategory.equals(l.getCategory()));
+        }
+
+        if (filterBrand != null && !filterBrand.isEmpty()) {
+            allListings.removeIf(l -> !filterBrand.equals(l.getBrand()));
+        }
+
+
+        allListings.removeIf(l -> {
+            BigDecimal price = l.getPrice();
+            return price == null ||
+                    price.compareTo(BigDecimal.valueOf(filterPriceMin)) < 0 ||
+                    price.compareTo(BigDecimal.valueOf(filterPriceMax)) > 0;
+        });
+
+        listOfListings = allListings;
+    }
+
+    public List<String> getBrands() {
+        return listingFacade.findAllBrand();
+    }
+
+    // Made function from ChatGPT: Calculating two place
+    public double calculateDistanceKm(double lat1, double lon1, double lat2, double lon2) {
+        final int R = 6371;
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
+                        Math.sin(dLon/2) * Math.sin(dLon/2);
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return R * c;
+    }
+
+    public void filterByDistance() throws Exception {
+        List<Listing> allListings = listingFacade.findPublicListings();
+        List<Listing> filtered = new ArrayList<>();
+        double userLng = mapController.getCenter().getLng();
+        double userLat = mapController.getCenter().getLat();
+
+        for (Listing listing : allListings) {
+            String fullAddress = getFullAddress(listing);
+            LatLng latLng = mapController.geocodeAddress(fullAddress);
+
+            if (latLng != null) {
+                double distance = calculateDistanceKm(userLat, userLng, latLng.getLat(), latLng.getLng());
+                if (distance <= maxDistance) {
+                    filtered.add(listing);
+                }
+            }
+        }
+
+        listOfListings = filtered;
+    }
+
+    public String getFullAddress(Listing listing) {
+        StringBuilder adress = new StringBuilder();
+        if (listing.getAddress1() != null && !listing.getAddress1().isEmpty()) {
+            adress.append(listing.getAddress1()).append(", ");
+        }
+        if (listing.getAddress2() != null && !listing.getAddress2().isEmpty()) {
+            adress.append(listing.getAddress2()).append(", ");
+        }
+        if (listing.getCity() != null && !listing.getCity().isEmpty()) {
+            adress.append(listing.getCity()).append(", ");
+        }
+        if (listing.getStateName() != null && !listing.getStateName().isEmpty()) {
+            adress.append(listing.getStateName()).append(" ");
+        }
+        if (listing.getZipcode() != null && !listing.getZipcode().isEmpty()) {
+            adress.append(listing.getZipcode());
+        }
+
+        return adress.toString().trim();
+    }
+
+    public void filterDate(){
+        if(filterDateFirst == null || filterDateLast == null){
+            listOfListings = listingFacade.findPublicListings();
+        }
+        listOfListings = listingFacade.findListingsByDate(filterDateFirst, filterDateLast);
+    }
 
 }

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  - Created by Osman Balci and Chris Winfield on 2025.2.7
+  - Copyright © 2025 Osman Balci and Chris Winfield. All rights reserved.
+  -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<!-- Do not enter tags before the composition line since they are ignored by JSF -->
+
+<!-- This page is constructed based on the siteTemplate -->
+<ui:composition template="/template/siteTemplate.xhtml">
+   <ui:define name="title">
+      <!-- Set the page title -->
+      <h:outputText value="Search Listings"/>
+   </ui:define>
+
+
+   <!-- Create the content for this page below -->
+   <ui:define name="editableContent">
+      <div align="center">
+         <h:form id="SearchListsDataViewForm">
+            <p:growl>
+               <p:autoUpdate/>
+            </p:growl>
+            <h:panelGroup layout="block" style="display: flex; gap: 40px; justify-content: center;">
+
+               <!-- Category Filter -->
+               <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5 style="margin-bottom: 10px;">Category</h5>
+                  <p:selectOneListbox value="#{searchController.filterCategory}"
+                                      size="4"
+                                      style="overflow-y: auto; height: 150px;">
+                     <f:selectItems value="#{searchController.categories}"
+                                    var="cat" itemLabel="#{cat}" itemValue="#{cat}" />
+                     <p:ajax event="valueChange"
+                             listener="#{searchController.refreshFilter}"
+                             update="SearchListsDataViewForm"/>
+                  </p:selectOneListbox>
+               </h:panelGroup>
+
+               <!-- Brand Filter -->
+               <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5 style="margin-bottom: 10px;">Brand</h5>
+                  <p:selectOneListbox value="#{searchController.filterBrand}"
+                                      size="4"
+                                      style="overflow-y: auto; height: 150px;">
+                     <f:selectItems value="#{searchController.brands}"
+                                    var="brand" itemLabel="#{brand}" itemValue="#{brand}" />
+                     <p:ajax event="valueChange"
+                             listener="#{searchController.refreshFilter}"
+                             update="SearchListsDataViewForm"/>
+                  </p:selectOneListbox>
+               </h:panelGroup>
+
+
+               <!-- Price Filter -->
+               <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5 style="margin-bottom: 10px;">Price</h5>
+                  <h:panelGrid columns="1" style="display: block; text-align: center;">
+                     <p:outputLabel value="Minimum Price: "/>
+                     <p:inputNumber value="#{searchController.filterPriceMin}"
+                                    decimalPlaces="0"
+                                    thousandSeparator=","
+                                    decimalSeparator="."
+                                    prefix="$"
+                                    locale="en_US" />
+                     <p:outputLabel value="Maximum Price: "/>
+                     <p:inputNumber value="#{searchController.filterPriceMax}"
+                                    decimalPlaces="0"
+                                    thousandSeparator=","
+                                    decimalSeparator="."
+                                    prefix="$"
+                                    locale="en_US" />
+                  </h:panelGrid>
+                  <h:panelGroup>
+                     <br /><br />
+                     <div align="center">
+                        <!-- Filter button -->
+                        <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                         ajax="false" action="#{searchController.refreshFilter}" />
+
+                     </div>
+                  </h:panelGroup>
+               </h:panelGroup>
+
+               <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5 style="margin-bottom: 10px;">Distance</h5>
+                  <h:panelGrid columns="1" style="display: block; text-align: center;">
+                     <p:outputLabel value="Maximum Distance: "/>
+                     <p:inputNumber id="maxDistance" value="#{searchController.maxDistance}"
+                                    decimalPlaces="0" thousandSeparator=","
+                                    required="true" requiredMessage="Maximum Distance is required!"/>
+
+                  </h:panelGrid>
+                  <h:panelGroup>
+                     <br /><br />
+                     <div align="center">
+                        <!-- Filter button -->
+                        <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                         ajax="false" action="#{searchController.filterByDistance}" />
+                     </div>
+                  </h:panelGroup>
+               </h:panelGroup>
+
+               <h:panelGroup layout="block" style="display: flex; flex-direction: column; align-items: center;">
+                  <h5 style="margin-bottom: 10px;">Relaese Date</h5>
+                  <h:panelGrid columns="2" cellpadding="5">
+                     <p:outputLabel value="Start Date:" for="minDate"/>
+                     <p:datePicker id="minDate"
+                                   value="#{searchController.filterDateFirst}"
+                                   pattern="yyyy-MM-dd"
+                                   showIcon="true" />
+                     <p:outputLabel value="End Date:" for="maxDate"/>
+                     <p:datePicker id="maxDate"
+                                   value="#{searchController.filterDateLast}"
+                                   pattern="yyyy-MM-dd"
+                                   showIcon="true" />
+                  </h:panelGrid>
+                  <h:panelGroup>
+                     <br /><br />
+                     <div align="center">
+                        <!-- Filter button -->
+                        <p:commandButton value="Filter" icon="fas fa-arrow-up" styleClass="rounded-button"
+                                         ajax="false" action="#{searchController.filterDate}" />
+                     </div>
+                  </h:panelGroup>
+               </h:panelGroup>
+
+            </h:panelGroup>
+            <div style="margin-top: 10px; text-align: center;">
+               <p:commandButton value="Reset Filters"
+                                action="#{searchController.resetFilter}"
+                                update="SearchListsDataViewForm"
+                                icon="pi pi-refresh"
+                                styleClass="ui-button-secondary"/>
+            </div>
+
+
+            <p:dataView value="#{searchController.listFromSearch}"
+                        var="aList"
+                        rows="6"
+                        paginator="true"
+                        rowsPerPageTemplate="3,6,9,12,15,18,21"
+                        paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                        pageLinks="5"
+                        layout="grid"
+                        gridIcon="pi pi-th-large" listIcon="pi pi-bars"
+                        style="width:100%">
+
+               <f:facet name="header">
+                  <h:outputText value="Search Listings"/> <br/>
+               </f:facet>
+
+               <p:dataViewGridItem>
+                  <table border="0" align="left" cellpadding="5" cellspacing="0" bgcolor="oldlace">
+                     <tbody>
+                     <tr>
+                        <td width="100" align="left">
+                           <img src="#{searchController.listingPhotos(aList.id)[0]}"
+                                alt="Listing Image" width="100px"/>
+                        </td>
+                        <td width="180" align="left">
+                           <!-- List Name/ Brand/ Price/ Category -->
+                           <h:outputText value="#{aList.itemName}" style="font-weight: bold; font-size: 32px;" /> <br/>
+                           <h:outputText value="#{aList.brand}"/> <br/>
+                           <h:outputText value="#{aList.price}" styleClass="product-price">
+                              <f:convertNumber currencySymbol="$" type="currency"/>
+                           </h:outputText> <br/>
+                           <i class="pi pi-tag product-category-icon"></i>
+                           <h:outputText value="#{aList.category}" />
+
+                        </td>
+                        <td width="30" align="right">
+                           <!-- VIEW button -->
+                           <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
+                           <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
+                                            value="View Item"
+                                            actionListener="#{searchController.setSelected(aList)}"
+                                            update=":SearchListViewDlg"
+                                            oncomplete="PF('SearchListViewDialog').show()"/>
+                           <p:commandButton icon="pi pi-shopping-cart"
+                                            value ="Add to Cart"
+                                            action="#{searchController.addToCart(aList)}"
+                                            update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"/>
+                        </td>
+                     </tr>
+                     </tbody>
+                  </table>
+               </p:dataViewGridItem>
+
+               <p:dataViewListItem>
+                  <div align="center" style="display:inline-block; margin-bottom: 20px; background-color: oldlace;">
+                     <div align="left" style="width:100px; vertical-align: center; display: inline-block;">
+                        <img src="#{searchController.listingPhotos(aList.id)[0]}"
+                             alt="Listing Image" width="100px"/>
+                     </div>
+                     <div align="center" style="width:180px; vertical-align: top; display:inline-block; margin-left: 20px;">
+                        <!-- List Name/ Brand/ Price/ Category -->
+                        <h:outputText value="#{aList.itemName}" style="font-weight: bold; font-size: 32px;" /> <br/>
+                        <h:outputText value="#{aList.brand}"/> <br/>
+                        <h:outputText value="#{aList.price}" styleClass="product-price">
+                           <f:convertNumber currencySymbol="$" type="currency"/>
+                        </h:outputText> <br/>
+                        <i class="pi pi-tag product-category-icon"></i>
+                        <h:outputText value="#{aList.category}" />
+                     </div>
+                     <div align="right" style="width:30px; vertical-align: top; display:inline-block;">
+                        <!-- VIEW button -->
+                        <!-- The "title" attribute value is shown as a tooltip text when the mouse is moved over the icon. -->
+                        <p:commandButton icon="fas fa-eye" styleClass="rounded-button ui-button-outlined"
+                                         value="View Item"
+                                         actionListener="#{searchController.setSelected(aList)}"
+                                         update=":SearchListViewDlg"
+                                         oncomplete="PF('SearchListViewDialog').show()"/>
+                        <p:commandButton icon="pi pi-shopping-cart"
+                                         value ="Add to Cart"
+                                         action="#{searchController.addToCart(aList)}"
+                                         update=":growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"/>
+                     </div>
+                  </div>
+               </p:dataViewListItem>
+
+            </p:dataView>
+         </h:form>
+      </div>
+
+      <ui:include src="/searchList/View.xhtml"/>
+
+   </ui:define>
+
+</ui:composition>
+<!-- Do not enter tags after the composition line since they are ignored by JSF -->
+
+</html>
