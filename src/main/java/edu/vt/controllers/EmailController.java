@@ -6,6 +6,8 @@ package edu.vt.controllers;
 
 import edu.vt.globals.Methods;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -15,6 +17,7 @@ import jakarta.mail.internet.AddressException;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 
+import java.io.Serializable;
 import java.util.Properties;
 
 /*
@@ -32,9 +35,8 @@ import java.util.Properties;
  The @RequestScoped annotation indicates that the user’s interaction with
  this CDI-managed bean will be active only in a single HTTP request.
  */
-@RequestScoped
-
-public class EmailController {
+@SessionScoped
+public class EmailController implements Serializable {
     /*
     ===============================
     Instance Variables (Properties)
@@ -86,17 +88,21 @@ public class EmailController {
         this.emailBody = emailBody;
     }
 
+    public void clearBody() {
+        this.emailBody = "";
+    }
+
     /*
     =======================================================
     Create Email Session and Transport Email in HTML Format
     =======================================================
      */
-    public void sendEmail() throws AddressException, MessagingException {
-
+    public String sendEmail() throws AddressException, MessagingException {
+        FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
         // Email message content cannot be empty
         if (emailBody.isEmpty()) {
             Methods.showMessage("Error", "Please enter your email message!", "");
-            return;
+            return "/publicList/SendOfferEmail?faces-redirect=true";
         }
 
         // Set Email Server Properties
@@ -161,6 +167,7 @@ public class EmailController {
                     "Email Messaging Exception Occurred! Internet Connection Required!",
                     "See: " + me.getMessage());
         }
+        return "/publicList/DataView?faces-redirect=true";
     }
 
 }

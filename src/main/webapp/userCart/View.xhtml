@@ -158,6 +158,10 @@
                     <!-- CLOSE button -->
                     <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                      onclick="PF('ListViewDialog').hide()"/>
+                    &nbsp;
+                    <p:commandButton id="sendOffer" value="Send Offer" icon="fas fa-hand-holding-usd" styleClass="rounded-button"
+                                     action="#{publicListingController.goToSendOffer()}" ajax="false"
+                    />
                 </div>
             </h:panelGroup>
         </h:form>

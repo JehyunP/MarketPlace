@@ -22,6 +22,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -67,6 +68,8 @@ public class PublicListingController implements Serializable {
 
     @Inject
     private UserController userController;
+
+    @Inject EmailController emailController;
 
     /*
     =========================
@@ -325,7 +328,11 @@ public class PublicListingController implements Serializable {
     }
 
     public double getTotal(){
-        return myCart.stream().map(Listing::getPrice).reduce(0.0, Double::sum);
+        return myCart.stream()
+                .map(Listing::getPrice)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .doubleValue();
     }
 
     public void addToCart(Listing listing) {
@@ -336,12 +343,23 @@ public class PublicListingController implements Serializable {
 
         JsfUtil.addSuccessMessage("Listing was successfully Added to Cart!");
 
-
     }
 
     public List<Listing> getMyCart() {
 
         return myCart;
+    }
+
+    public String goToSendOffer() {
+        Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+        User signedInUser = (User) sessionMap.get("user");
+
+        emailController.setEmailTo(selected.getUserId().getEmail());
+        emailController.setEmailSubject("New MarketPlace offer from " + signedInUser.getFirstName() + " " + signedInUser.getLastName() + " for " + selected.getItemName());
+        emailController.setEmailCc(signedInUser.getEmail());
+        emailController.setEmailBody("Hello I am interested in buying your " + selected.getItemName() + " please contact me at " + signedInUser.getEmail());
+
+        return "/publicList/SendOfferEmail?faces-redirect=true";
     }
 
 
