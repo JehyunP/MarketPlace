@@ -11,10 +11,18 @@ import edu.vt.controllers.util.JsfUtil.PersistAction;
 import edu.vt.globals.Constants;
 import edu.vt.globals.Methods;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
@@ -23,6 +31,10 @@ import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
 import jakarta.inject.Named;
 import jakarta.enterprise.context.SessionScoped;
+import org.primefaces.shaded.json.JSONArray;
+import org.primefaces.shaded.json.JSONObject;
+
+import javax.imageio.ImageIO;
 
 @Named("listingPhotoController")
 @SessionScoped
@@ -312,4 +324,73 @@ public class ListingPhotoController implements Serializable {
         return fileExtension.toUpperCase();
     }
 
+    public void background() throws IOException {
+        String url = Constants.FILES_ABSOLUTE_PATH+selected.getPhotoFilename();
+        //System.out.println(base64Image);
+        //binToFile(base64Image);
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://background-removal4.p.rapidapi.com/v1/results?mode=fg-image"))
+                .header("x-rapidapi-key", Constants.BACKGROUND_API_KEY)
+                .header("x-rapidapi-host", "background-removal4.p.rapidapi.com")
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .method("POST", HttpRequest.BodyPublishers.ofString("url=" + url))
+                .build();
+
+        HttpResponse<String> response = null;
+        try {
+            response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException e) {
+            Methods.showMessage("Error", "Photo Background Converter Failed!",
+                    "Unable to obtain a converted photo from the API!");
+        }
+        System.out.println(response.body());
+        JSONObject jsonObject = new JSONObject(response.body());
+        JSONArray resultsJsonArray = jsonObject.getJSONArray("results");
+        jsonObject = resultsJsonArray.getJSONObject(0);
+        JSONArray entitiesJsonArray = jsonObject.getJSONArray("entities");
+        jsonObject = entitiesJsonArray.getJSONObject(0);
+        String imageCode = jsonObject.optString("image");
+        //System.out.println(imageCode);
+        binToFile(imageCode);
+        update();
+    }
+
+
+    public void binToFile(String binary) throws IOException {
+
+        System.out.println(binary);
+        String filePath = Constants.FILES_ABSOLUTE_PATH+selected.getPhotoFilename();
+        System.out.println(filePath);
+        String data = binary.split(",")[binary.split(",").length - 1];
+        Files.deleteIfExists(Paths.get(filePath));
+
+        // Decode the Base64 string
+        byte[] imageBytes = Base64.getDecoder().decode(data);
+
+        // Create a ByteArrayInputStream from the byte array
+        ByteArrayInputStream bis = new ByteArrayInputStream(imageBytes);
+
+        // Read the image from the InputStream
+        BufferedImage image = null;
+        try {
+            image = ImageIO.read(bis);
+            bis.close();
+            // Write the image to a file
+            String new_name = filePath.substring(0, filePath.lastIndexOf("."))+".png";
+            System.out.println(new_name);
+            File outputfile = new File(new_name);
+            //System.out.println();
+            //System.out.println(outputfile.getAbsolutePath());
+            //System.out.println(extension);
+            ImageIO.write(image, "png", outputfile);
+            String name = new_name.substring(filePath.lastIndexOf("/")+1);
+            selected.setPhotoFilename(name);
+            System.out.println(selected.getPhotoFilename());
+            selected.setExtension("png");
+            System.out.println("Image saved successfully: " + outputfile.getAbsolutePath());
+        } catch (IOException e) {
+            Methods.showMessage("Error", "Failed to create the image file!",
+                    "Unable to create an image file from the binary!");
+        }
+    }
 }
