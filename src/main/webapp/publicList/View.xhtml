@@ -168,6 +168,13 @@
                                          action="#{userController.redirectToSeller(publicListingController.selected.userId.id)}" ajax="false"
                         />
                     </c:if>
+                    &nbsp;
+                    <!-- ebay button: id is used since it is referenced to be activated or deactivated -->
+                    <p:commandButton id="ebayButton" value="Similar Items" icon="fas fa-eye" styleClass="rounded-button"
+                                     process="@this"
+                                     actionListener="#{ebayApiSearchController.fetchListOfItems(publicListingController.selected.itemName,publicListingController.selected.price)}"
+                                     update=":ItemViewDlg" oncomplete="PF('ItemViewDialog').show()"
+                                     disabled="#{empty privateListingController.selected}"/>
                 </div>
             </h:panelGroup>
         </h:form>
