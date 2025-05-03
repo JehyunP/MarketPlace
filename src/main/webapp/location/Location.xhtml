@@ -21,8 +21,8 @@
 
       <h:form id="locationForm">
          <p:panel style="margin-bottom: 1em">
-            <p:inputText id="inputAddress" value="#{mapController.addressString}"
-                         placeholder="Insert New Address" style="width: 400px"/>
+            <p:autoComplete id="mapMaxResults" maxResults="5" value="#{mapController.addressString}"
+                            completeMethod="#{mapController.parseAddress}" scrollHeight="250"/>
             <p:commandButton value="Search" action="#{mapController.searchNewLocation}"
                              update="locationForm map" icon="fa-solid fa-search"
                              style="margin-left: 0.5em"/>
