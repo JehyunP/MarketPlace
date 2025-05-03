@@ -174,10 +174,11 @@
                                      process="@this"
                                      actionListener="#{ebayApiSearchController.fetchListOfItems(publicListingController.selected.itemName,publicListingController.selected.price)}"
                                      update=":ItemViewDlg" oncomplete="PF('ItemViewDialog').show()"
-                                     disabled="#{empty privateListingController.selected}"/>
+                                     disabled="#{empty publicListingController.selected}"/>
                 </div>
             </h:panelGroup>
         </h:form>
+        <ui:include src="/userList/EbayItems.xhtml"/>
     </p:dialog>
 </ui:composition>
 </html>
