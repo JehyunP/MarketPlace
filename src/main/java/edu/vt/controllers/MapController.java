@@ -120,5 +120,26 @@ public class MapController implements Serializable {
         }
     }
 
+    public List<String> parseAddress(String address) throws Exception {
+        String addressLower = address.toLowerCase();
+        String apiUrl = "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=" + URLEncoder.encode(addressLower, StandardCharsets.UTF_8) +"&components=country:us&key=" + googleAPIKey;
+        List<String> results = new ArrayList<>();
+        String jsonResponse = Methods.readUrlContent(apiUrl);
+
+        JsonReader reader = Json.createReader(new StringReader(jsonResponse));
+        JsonObject response = reader.readObject();
+
+        if ("OK".equals(response.getString("status"))) {
+            JsonArray predictions = response
+                    .getJsonArray("predictions");
+            for (int i =0; i < 5; i++) {
+                JsonObject entry = predictions.getJsonObject(i);
+                results.add(entry.getString("description"));
+            }
+
+            return results;
+        }
+        return null;
+    }
 
 }
