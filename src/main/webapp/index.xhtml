@@ -58,7 +58,7 @@ I am hereby writing my name as my signature to declare that the above statements
                 <p:graphicImage value="#{aPhoto.regularPhotoFilepath}" alt="#{aPhoto.title}" style="width: 100%; display: block;" />
 
                 <f:facet name="caption">
-                    <span class="p-mb-2">#{aPhoto.title}</span>
+                    <span class="p-mb-2">#{photoService.imageCaption(aPhoto)}</span>
                 </f:facet>
 
                 <f:facet name="thumbnail">

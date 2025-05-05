@@ -16,7 +16,7 @@
 
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Delete Account"/>
+        <h:outputText value="#{bundle.DeleteAccount}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -63,7 +63,7 @@
                     |         CANCEL Button        |
                     ================================
                     -->
-                    <p:button outcome="/userAccount/Profile" value="Cancel" icon="fas fa-ban"
+                    <p:button outcome="/userAccount/Profile" value="#{bundle.Cancel}" icon="fas fa-ban"
                               styleClass="ui-button-outlined"/>
                     <br/>
                 </h:form>
@@ -99,7 +99,7 @@
                         |         SUBMIT Button        |
                         ================================
                         -->
-                        <p:commandButton id="Submit" value="Submit" icon="fas fa-arrow-up"
+                        <p:commandButton id="Submit" value="#{bundle.Submit}" icon="fas fa-arrow-up"
                                          styleClass="rounded-button"
                                          ajax="false" action="#{userController.securityAnswerSubmit()}"
                                          update=":growlInfoMessage, :growlErrorMessage, :growlFatalMessage, :growlWarningMessage"
@@ -110,7 +110,7 @@
                         |        CANCEL Button         |
                         ================================
                         -->
-                        <p:commandButton id="cancel" value="Cancel" icon="fas fa-ban"
+                        <p:commandButton id="cancel" value="#{bundle.Cancel}" icon="fas fa-ban"
                                          styleClass="ui-button-outlined"
                                          immediate="true" oncomplete="PF('SecurityQuestionDialog').hide()"/>
                         <br/>
