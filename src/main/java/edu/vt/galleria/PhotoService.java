@@ -7,10 +7,12 @@ package edu.vt.galleria;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 @Named(value = "photoService")
 @ApplicationScoped
@@ -64,5 +66,24 @@ public class PhotoService {
      */
     public List<Photo> getListOfPhotos() {
         return listOfPhotos;
+    }
+
+    /*
+    ===============
+    Instance Method
+    ===============
+     */
+    public String imageCaption(Photo aPhoto) {
+
+        // Obtain photo number 1 to 12
+        int index = listOfPhotos.indexOf(aPhoto) + 1;
+
+        // Define the bundle key value
+        String bundleKey = "Caption" + index;
+
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = context.getApplication().getResourceBundle(context, "bundle");
+
+        return bundle.getString(bundleKey);
     }
 }
