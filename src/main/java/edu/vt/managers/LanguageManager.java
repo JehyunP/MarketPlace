@@ -39,9 +39,11 @@ public class LanguageManager implements Serializable {
 
         Locale portuguese = new Locale("pt");
         Locale turkish = new Locale("tr");
+        Locale korean = new Locale("ko");
         languages.put( "English", Locale.ENGLISH );
         languages.put( "Portuguese", portuguese);
         languages.put( "Turkish", turkish);
+        languages.put("Korean", korean);
     }
 
     @PostConstruct

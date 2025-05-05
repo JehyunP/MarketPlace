@@ -11,6 +11,7 @@ import edu.vt.FacadeBeans.UserPhotoFacade;
 import edu.vt.globals.Constants;
 import edu.vt.globals.Methods;
 import edu.vt.globals.Password;
+import edu.vt.managers.LanguageManager;
 import jakarta.ejb.EJB;
 import jakarta.ejb.EJBException;
 import jakarta.enterprise.context.SessionScoped;
@@ -79,6 +80,9 @@ public class UserController implements Serializable {
 
     @Inject
     private ChartController chartController;
+    @Named("languageManager")
+    @Inject
+    private LanguageManager languageManager;
     /*
     =========================
     Getter and Setter Methods
@@ -345,7 +349,16 @@ public class UserController implements Serializable {
     *********************************
      */
     public String[] securityQuestions() {
-        return Constants.SECURITY_QUESTIONS;
+        String selectedLanguage = languageManager.getLanguage();
+        switch (selectedLanguage){
+            case "en":
+                return Constants.SECURITY_QUESTIONS_EN;
+            case "ko":
+                return Constants.SECURITY_QUESTIONS_KOR;
+            default:
+                System.out.println("Selected language is not supported");
+        }
+        return null;
     }
 
     /*
