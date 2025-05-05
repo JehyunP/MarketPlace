@@ -66,49 +66,106 @@
                 **********************
                 -->
                 <div align="center">
-                    <h1> #{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName}'s #{bundle.AccountProfile} </h1>
+                    <h1> #{userController.signedInUser.firstName}&nbsp;#{userController.signedInUser.lastName}'s Account Profile </h1>
                     <!--
                     USER'S PROFILE PHOTO: Display the user's account profile photo in a circle.
                     The cache="false" option enables immediate display of a newly uploaded photo without using cache.
                     -->
                     <p:graphicImage cache="false" styleClass="profilePhoto" value="#{userController.userPhoto()}"/>
                     <br/><br/>
-                    <p:panelGrid columns="2" columnClasses="panelGridColumn1, panelGridColumn2">
-
-                        <h:outputText value="#{bundle.FirstName}:"/>
-                        <h:outputText value="#{userController.signedInUser.firstName}"/>
-
-                        <h:outputText value="#{bundle.MiddleName}:"/>
-                        <h:outputText value="#{userController.signedInUser.middleName}"/>
-
-                        <h:outputText value="#{bundle.LastName}:"/>
-                        <h:outputText value="#{userController.signedInUser.lastName}"/>
-
-                        <h:outputText value="#{bundle.AddressLine1}:"/>
-                        <h:outputText value="#{userController.signedInUser.address1}"/>
-
-                        <h:outputText value="#{bundle.AddressLine2}:"/>
-                        <h:outputText value="#{userController.signedInUser.address2}"/>
-
-                        <h:outputText value="#{bundle.City}:"/>
-                        <h:outputText value="#{userController.signedInUser.city}"/>
-
-                        <h:outputText value="#{bundle.StateName}:"/>
-                        <h:outputText value="#{userController.signedInUser.stateName}"/>
-
-                        <h:outputText value="#{bundle.ZipCode}"/>
-                        <h:outputText value="#{userController.signedInUser.zipcode}"/>
-
-                        <h:outputText value="#{bundle.Email}:"/>
-                        <h:outputText value="#{userController.signedInUser.email}"/>
-
-                        <h:outputText value="#{bundle.Username}:"/>
-                        <h:outputText value="#{userController.signedInUser.username}"/>
-
-                        <h:outputText value="Account:"/>
-                        <p:commandButton value="#{bundle.Settings}" type="button" onclick="PF('sidebar').show()"
-                                         icon="fas fa-cog" styleClass="ui-button-outlined"/>
-                    </p:panelGrid>
+                    <table border="1" align="center" cellpadding="5" cellspacing="0">
+                        <tbody>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.FirstName}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.firstName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.MiddleName}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.middleName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.LastName}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.lastName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.AddressLine1}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.address1}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.AddressLine2}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.address2}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.City}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.city}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.StateName}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.stateName}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.ZipCode}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.zipcode}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.Email}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.email}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.Username}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <h:outputText value="#{userController.signedInUser.username}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <h:outputText value="#{bundle.AccountSettings}:"/>
+                            </td>
+                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                <p:commandButton value="#{bundle.Settings}" type="button" onclick="PF('sidebar').show()"
+                                                 icon="fas fa-cog" styleClass="ui-button-outlined"/>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </h:form>
         </c:if>

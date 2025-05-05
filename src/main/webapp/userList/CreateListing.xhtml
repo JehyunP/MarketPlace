@@ -25,7 +25,7 @@
         <c:if test="#{userController.userIsSignedIn() == true}">
             <!--            <div align="center">-->
             <h:form id="listingForm" enctype="multipart/form-data">
-                <p:panel header="Create New Listing" style="width: 100%; margin: auto;">
+                <p:panel header="#{bundle.Create} #{bundle.Listing}" style="width: 100%; margin: auto;">
                     <p:panelGrid columns="2" columnClasses="leftCol,rightCol" style="width:100%">
                         <p:panel header="Upload Images" style="height:100%;">
                             <p:fileUpload id="uploadAnyFile" listener="#{photoUploadController.handleFileUpload}"
@@ -59,23 +59,23 @@
                             <br/>
                             <span class="ui-float-label" >
                                <p:inputText id="item-name" value="#{privateListingController.selected.itemName}" style="width:100%" required="true"/>
-                               <p:outputLabel for="@previous" value="Item Name"/>
+                               <p:outputLabel for="@previous" value="#{bundle.Item} #{bundle.Name}"/>
                            </span>
                             <br/>
                             <span class="ui-float-label">
                                <p:inputTextarea id="item-description"
                                                 value="#{privateListingController.selected.description}" style="width:100%" required="true"/>
-                               <p:outputLabel for="@previous" value="Description"/>
+                               <p:outputLabel for="@previous" value="#{bundle.Description}"/>
                            </span>
                             <br/>
                             <span class="ui-float-label">
                                <p:inputText id="keywords" value="#{privateListingController.selected.keywords}" style="width:100%" required="true"/>
-                               <p:outputLabel for="@previous" value="Keywords"/>
+                               <p:outputLabel for="@previous" value="#{bundle.Keywords}"/>
                            </span>
                             <br/>
                             <span class="ui-float-label">
                                <p:inputText id="brand" value="#{privateListingController.selected.brand}" style="width:100%" required="true"/>
-                               <p:outputLabel for="@previous" value="Brand"/>
+                               <p:outputLabel for="@previous" value="#{bundle.Brand}"/>
                            </span>
                             <br/>
                             <p:selectOneMenu id="category" value="#{privateListingController.selected.category}" required="true">
@@ -92,12 +92,12 @@
                                                required="true"
                                                style="width:100%" />
 
-                                <p:outputLabel for="@previous" value="Price"/>
+                                <p:outputLabel for="@previous" value="#{bundle.Price}"/>
                             </span>
                             <br/><br/>
                             <p:selectBooleanCheckbox id="public" value="#{privateListingController.selected.public}" itemLabel="Make Public"/>
                             <br/><br/>
-                            <p:commandButton value="Submit Listing" action="#{privateListingController.createListing()}"
+                            <p:commandButton value="#{bundle.Submit} #{bundle.Listing}" action="#{privateListingController.createListing()}"
                                              update="listingForm" icon="pi pi-check"/>
                         </p:panel>
                     </p:panelGrid>

@@ -17,7 +17,7 @@
     |  for the user to enter the data to create a new video.   |
     ============================================================
     -->
-    <p:dialog id="ListCreateDialog" header="Create New List" widgetVar="ListCreateDialog"
+    <p:dialog id="ListCreateDialog" header="#{bundle.Create}&nbsp;#{bundle.Item}" widgetVar="ListCreateDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -35,7 +35,7 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Name:" for="name" />
+                            <p:outputLabel value="#{bundle.Name}:" for="name" />
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:inputText id="name" value="#{privateListingController.selected.itemName}" style="width:100%"
@@ -44,7 +44,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Description:" for="Description" />
+                            <p:outputLabel value="#{bundle.Description}:" for="Description" />
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:inputText id="Description" value="#{privateListingController.selected.description}" style="width:100%"
@@ -53,7 +53,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Keywords:" for="Keywords" />
+                            <p:outputLabel value="#{bundle.Keywords}:" for="Keywords" />
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <p:inputText id="Keywords" value="#{privateListingController.selected.keywords}" style="width:100%"
@@ -62,7 +62,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Brand:" for="brand" />
+                            <p:outputLabel value="#{bundle.Brand}:" for="brand" />
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace">
                             <p:inputText id="brand" value="#{privateListingController.selected.brand}"
@@ -71,7 +71,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap"  bgcolor="papayawhip">
-                            <p:outputLabel for="price" value="Price:" class="fieldLabel"/>
+                            <p:outputLabel for="#{bundle.Price}" value="Price:" class="fieldLabel"/>
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace">
                             <p:inputNumber id="price"
@@ -85,7 +85,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Date Listed:" for="date" />
+                            <p:outputLabel value="#{bundle.DateListed}:" for="date" />
                         </td>
                         <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                             <!--
@@ -100,14 +100,14 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Is This Listing Public?" for="boolean"/>
+                            <p:outputLabel value="#{bundle.IsPublic}" for="boolean"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:selectOneMenu id="boolean" value="#{privateListingController.selected.public}"
                                              required="true" requiredMessage="Please Select Yes or No!" >
                                 <f:selectItem itemLabel="Select Yes/No" itemValue="" />
-                                <f:selectItem itemLabel="Yes" itemValue="True" />
-                                <f:selectItem itemLabel="No" itemValue="False" />
+                                <f:selectItem itemLabel="#{bundle.Yes}" itemValue="True" />
+                                <f:selectItem itemLabel="#{bundle.No}" itemValue="False" />
                             </p:selectOneMenu>
                         </td>
                     </tr>
@@ -119,7 +119,7 @@
                     -->
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Address Line 1:" for="address1"/>
+                            <p:outputLabel value="#{bundle.AddressLine1}:" for="address1"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:inputText id="address1" value="#{privateListingController.selected.address1}" style="width:100%"
@@ -135,7 +135,7 @@
                     -->
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Address Line 2:" for="address2"/>
+                            <p:outputLabel value="#{bundle.AddressLine2}:" for="address2"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:inputText id="address2" value="#{privateListingController.selected.address2}"
@@ -150,7 +150,7 @@
                     -->
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="City:" for="city"/>
+                            <p:outputLabel value="#{bundle.City}:" for="city"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:inputText id="city" value="#{privateListingController.selected.city}"
@@ -166,7 +166,7 @@
                     -->
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="State Name:" for="stateName"/>
+                            <p:outputLabel value="#{bundle.StateName}:" for="stateName"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:selectOneMenu id="stateName" value="#{privateListingController.selected.stateName}"
@@ -183,7 +183,7 @@
                     -->
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel id="zipcodeEntry" value="Zip Code:" for="zipcode">
+                            <p:outputLabel id="zipcodeEntry" value="#{bundle.ZipCode}:" for="zipcode">
                                 &nbsp;<i class="fas fa-question-circle"/>
                                 <!--
                                 When the user mouses over the icon, a tooltip is displayed
@@ -212,7 +212,7 @@
             <h:panelGroup>
                 <div align="center">
                     <!-- SAVE button -->
-                    <p:commandButton value="Save" icon="fas fa-save" styleClass="rounded-button"
+                    <p:commandButton value="#{bundle.Save}" icon="fas fa-save" styleClass="rounded-button"
                                      ajax="false" actionListener="#{privateListingController.create()}"
                                      update="display,:UserListForm:datalist,:growlInfoMessage,:growlWarningMessage,:growlErrorMessage,:growlFatalMessage"
                                      oncomplete="handleSubmit(args,'ListCreateDialog');" />
@@ -221,7 +221,7 @@
                     CANCEL button: Call the cancel() method immediately without first rendering this JSF page.
                     The cancel() method will make the selected country object null and show the List page.
                     -->
-                    <p:commandButton value="Cancel" icon="fas fa-ban" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Cancel}" icon="fas fa-ban" styleClass="ui-button-outlined"
                                      action="#{privateListingController.cancel()}" ajax="false" immediate="true"
                                      onclick="PF('ListCreateDialog').hide()" />
                 </div>

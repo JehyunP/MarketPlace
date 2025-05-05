@@ -21,7 +21,7 @@
     width="50%" and responsive="true" make the dialog window horizontally responsive
     class="scalableImage" makes the displayed image responsive
     -->
-    <p:dialog id="ListViewDlg" header="View List" widgetVar="ListViewDialog"
+    <p:dialog id="ListViewDlg" header="#{bundle.View} #{bundle.Item}" widgetVar="ListViewDialog"
               modal="true" position="center" appendTo="@(body)" width="50%" height="400"
               showEffect="slide" hideEffect="fade" responsive="true">
 
@@ -39,7 +39,7 @@
                         <tbody>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Name:" for="name" />
+                                <p:outputLabel value="#{bundle.Name}:" for="name" />
                             </td>
                             <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                                 <h:outputText id="name" value="#{privateListingController.selected.itemName}" style="width:100%"/>
@@ -47,7 +47,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Description:" for="Description" />
+                                <p:outputLabel value="#{bundle.Description}:" for="Description" />
                             </td>
                             <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                                 <h:outputText id="Description" value="#{privateListingController.selected.description}" style="width:100%"/>
@@ -55,7 +55,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Keywords:" for="Keywords" />
+                                <p:outputLabel value="#{bundle.Keywords}:" for="Keywords" />
                             </td>
                             <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                                 <h:outputText id="Keywords" value="#{privateListingController.selected.keywords}" style="width:100%"/>
@@ -63,17 +63,17 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Brand:" for="brand" />
+                                <p:outputLabel value="#{bundle.Brand}:" for="brand" />
                             </td>
                             <td align="left" valign="middle" bgcolor="oldlace">
                                 <h:outputText id="brand" value="#{privateListingController.selected.brand}"/>
                             </td>
                         </tr>
                         <tr>
-                            <td align="right" valign="middle" nowrap="nowrap">
-                                <p:outputLabel value="Price:" class="fieldLabel"/>
+                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                <p:outputLabel value="#{bundle.Price}:" class="fieldLabel"/>
                             </td>
-                            <td align="left" valign="middle">
+                            <td align="left" valign="middle" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.price}" class="fieldValue" >
                                     <f:convertNumber type="currency" currencySymbol="$" locale="en_US" />
                                 </h:outputText>
@@ -81,7 +81,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Date Published:" />
+                                <p:outputLabel value="#{bundle.DateListed}:" />
                             </td>
                             <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                                 <!--
@@ -100,7 +100,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Is This Listing Public?"/>
+                                <p:outputLabel value="#{bundle.DateListed}"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.public}"/>
@@ -109,7 +109,7 @@
 
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address Line 1:"/>
+                                <h:outputText value="#{bundle.AddressLine1}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.address1}"/>
@@ -117,7 +117,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address Line 2:"/>
+                                <h:outputText value="#{bundle.AddressLine2}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.address2}"/>
@@ -125,7 +125,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="City:"/>
+                                <h:outputText value="#{bundle.City}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.city}"/>
@@ -133,7 +133,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="State:"/>
+                                <h:outputText value="#{bundle.StateName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.stateName}"/>
@@ -141,7 +141,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Zip Code"/>
+                                <h:outputText value="#{bundle.ZipCode}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{privateListingController.selected.zipcode}"/>
@@ -155,7 +155,7 @@
             <h:panelGroup>
                 <div align="center">
                     <!-- CLOSE button -->
-                    <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+                    <p:commandButton value="#{bundle.Close}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                      onclick="PF('ListViewDialog').hide()"/>
                 </div>
             </h:panelGroup>
