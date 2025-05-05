@@ -14,13 +14,13 @@
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Sign In"/>
+        <h:outputText value="#{bundle.SignIn}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
     <ui:define name="editableContent">
         <div align="center">
-            <h1>Sign In</h1>
+            <h1>#{bundle.SignIn}</h1>
             <br/>
             <h:form>
                 <!--
@@ -32,7 +32,7 @@
                     <tbody>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Username:" for="username"/>
+                            <p:outputLabel value="#{bundle.Username}:" for="username"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:inputText id="username" value="#{loginManager.username}" style="width: 290px"
@@ -42,7 +42,7 @@
                     </tr>
                     <tr>
                         <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                            <p:outputLabel value="Password:" for="password"/>
+                            <p:outputLabel value="#{bundle.Password}:" for="password"/>
                         </td>
                         <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                             <p:password id="password" value="#{loginManager.password}" style="width: 290px"
@@ -71,11 +71,11 @@
                 ==========================
                 -->
                 <p:menubar>
-                    <p:menuitem value="Sign In" action="#{loginManager.loginUser()}" ajax="false" icon="fas fa-sign-in-alt"/>
-                    <p:menuitem value="Create Account" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus"/>
-                    <p:menuitem value="Forgot Password" outcome="/userPasswordChange/EnterUsername" icon="fas fa-key"/>
-                    <p:menuitem value="Recover Your Account" outcome="/userAccountRecovery/RecoverAccount" icon="fas fa-retweet"/>
-                    <p:menuitem value="Cancel" outcome="/index" icon="fas fa-ban"/>
+                    <p:menuitem value="#{bundle.SignIn}" action="#{loginManager.loginUser()}" ajax="false" icon="fas fa-sign-in-alt"/>
+                    <p:menuitem value="#{bundle.CreateAccount}" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus"/>
+                    <p:menuitem value="#{bundle.ForgotPassword}" outcome="/userPasswordChange/EnterUsername" icon="fas fa-key"/>
+                    <p:menuitem value="#{bundle.RecoverAccount}" outcome="/userAccountRecovery/RecoverAccount" icon="fas fa-retweet"/>
+                    <p:menuitem value="#{bundle.Cancel}" outcome="/index" icon="fas fa-ban"/>
                 </p:menubar>
             </h:form>
         </div>
