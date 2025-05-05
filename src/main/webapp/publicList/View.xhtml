@@ -29,126 +29,127 @@
             <div align="center">
                 <br/><br/>
                 <h:panelGroup id="display">
-
-                    <p:carousel value="#{publicListingController.listingPhotos(publicListingController.selected.id)}"
-                                var="photoUrl" numVisible="1" circular="true" autoPlay="true"
-                                transitionInterval="4000" style="max-width: 80%; margin: 20px auto;">
-
-                        <p:graphicImage value="#{photoUrl}" style="width: 100%; display: block; margin: auto; max-height: 300px; object-fit: contain;"/>
-                    </p:carousel>
-                    <table border="1" align="center" cellpadding="5" cellspacing="0">
-                        <tbody>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Name:" for="name" />
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                                <h:outputText id="name" value="#{publicListingController.selected.itemName}" style="width:100%"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Description:" for="Description" />
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                                <h:outputText id="Description" value="#{publicListingController.selected.description}" style="width:100%"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Keywords:" for="Keywords" />
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                                <h:outputText id="Keywords" value="#{publicListingController.selected.keywords}" style="width:100%"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Brand:" for="brand" />
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText id="brand" value="#{publicListingController.selected.brand}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Price:" class="fieldLabel"/>
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.price}" class="fieldValue" >
-                                    <f:convertNumber type="currency" currencySymbol="$" locale="en_US" />
-                                </h:outputText>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Date Listed:" />
-                            </td>
-                            <td align="left" valign="middle" bgcolor="oldlace" width="100%">
-                                <!--
-                                Date is stored in the database in the format YYYY-MM-DD so that it is sortable.
-                                However, we ask the user to enter the date as MM/DD/YYYY since it is the familiar format.
-                                ListController's videoReleaseDate Getter and Setter methods are used for date type conversion.
-                                -->
-                                <h:outputText value="#{publicListingController.selected.dateListed}">
-                                    <!--
-                                    Date is stored in the database in the format YYYY-MM-DD so that it is sortable.
-                                    For display purposes, we convert the database format to MM/DD/YYYY.
-                                    -->
-                                    <f:convertDateTime pattern="MM/dd/yyyy"/>
-                                </h:outputText>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <p:outputLabel value="Is This Listing Public?"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.public}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address Line 1:"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.address1}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Address Line 2:"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.address2}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="City:"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.city}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="State:"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.stateName}"/>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Zip Code"/>
-                            </td>
-                            <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
-                                <h:outputText value="#{publicListingController.selected.zipcode}"/>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <p:outputPanel id="printContent">
+                      <p:carousel value="#{publicListingController.listingPhotos(publicListingController.selected.id)}"
+                                  var="photoUrl" numVisible="1" circular="true" autoPlay="true"
+                                  transitionInterval="4000" style="max-width: 80%; margin: 20px auto;">
+  
+                          <p:graphicImage value="#{photoUrl}" style="width: 100%; display: block; margin: auto; max-height: 300px; object-fit: contain;"/>
+                      </p:carousel>
+                      <table border="1" align="center" cellpadding="5" cellspacing="0">
+                          <tbody>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Name:" for="name" />
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                                  <h:outputText id="name" value="#{publicListingController.selected.itemName}" style="width:100%"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Description:" for="Description" />
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                                  <h:outputText id="Description" value="#{publicListingController.selected.description}" style="width:100%"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Keywords:" for="Keywords" />
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                                  <h:outputText id="Keywords" value="#{publicListingController.selected.keywords}" style="width:100%"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Brand:" for="brand" />
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace">
+                                  <h:outputText id="brand" value="#{publicListingController.selected.brand}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Price:" class="fieldLabel"/>
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.price}" class="fieldValue" >
+                                      <f:convertNumber type="currency" currencySymbol="$" locale="en_US" />
+                                  </h:outputText>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Date Listed:" />
+                              </td>
+                              <td align="left" valign="middle" bgcolor="oldlace" width="100%">
+                                  <!--
+                                  Date is stored in the database in the format YYYY-MM-DD so that it is sortable.
+                                  However, we ask the user to enter the date as MM/DD/YYYY since it is the familiar format.
+                                  ListController's videoReleaseDate Getter and Setter methods are used for date type conversion.
+                                  -->
+                                  <h:outputText value="#{publicListingController.selected.dateListed}">
+                                      <!--
+                                      Date is stored in the database in the format YYYY-MM-DD so that it is sortable.
+                                      For display purposes, we convert the database format to MM/DD/YYYY.
+                                      -->
+                                      <f:convertDateTime pattern="MM/dd/yyyy"/>
+                                  </h:outputText>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <p:outputLabel value="Is This Listing Public?"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.public}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <h:outputText value="Address Line 1:"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.address1}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <h:outputText value="Address Line 2:"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.address2}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <h:outputText value="City:"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.city}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <h:outputText value="State:"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.stateName}"/>
+                              </td>
+                          </tr>
+                          <tr>
+                              <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
+                                  <h:outputText value="Zip Code"/>
+                              </td>
+                              <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
+                                  <h:outputText value="#{publicListingController.selected.zipcode}"/>
+                              </td>
+                          </tr>
+                          </tbody>
+                      </table>
+                    </p:outputPanel>
                 </h:panelGroup>
             </div>
             <br/><br/>
@@ -175,6 +176,11 @@
                                      actionListener="#{ebayApiSearchController.fetchListOfItems(publicListingController.selected.itemName,publicListingController.selected.price)}"
                                      update=":ItemViewDlg" oncomplete="PF('ItemViewDialog').show()"
                                      disabled="#{empty publicListingController.selected}"/>
+                    &nbsp;
+                    <p:commandButton value="Print Listing Info" type="button" icon="fas fa-print" styleClass="rounded-button">
+                        <p:printer target="printContent"
+                                   configuration="globalStyles: true, title: '#{publicListingController.selected.itemName} Listing', timeout: 1000"/>
+                    </p:commandButton>
                 </div>
             </h:panelGroup>
         </h:form>
