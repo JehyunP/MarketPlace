@@ -17,7 +17,7 @@
 
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Seller's Profile"/>
+        <h:outputText value="#{bundle.SellerProfile}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -42,7 +42,7 @@
                         <tbody>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="First Name:"/>
+                                <h:outputText value="#{bundle.FirstName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.firstName}"/>
@@ -50,7 +50,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="City:"/>
+                                <h:outputText value="#{bundle.City}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.city}"/>
@@ -58,7 +58,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="State:"/>
+                                <h:outputText value="#{bundle.StateName}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.stateName}"/>
@@ -66,7 +66,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Zip Code"/>
+                                <h:outputText value="#{bundle.ZipCode}"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.zipcode}"/>
@@ -74,7 +74,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Email:"/>
+                                <h:outputText value="#{bundle.Email}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.email}"/>
@@ -82,7 +82,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Username:"/>
+                                <h:outputText value="#{bundle.Username}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{userController.selectProfile.username}"/>
@@ -90,7 +90,7 @@
                         </tr>
                         <tr>
                             <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                                <h:outputText value="Average Reviews:"/>
+                                <h:outputText value="#{bundle.SellerRating}:"/>
                             </td>
                             <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                                 <h:outputText value="#{reviewController.averageRating}">
@@ -103,7 +103,7 @@
                         </tbody>
                     </table>
                     <br/>
-                    <h:outputText class="titleSmall" value="Reviews"/>
+                    <h:outputText class="titleSmall" value="#{bundle.Review}"/>
                     <br/><br/>
                     <div class="card">
                         <p:chart value="#{chartController.histoModel}" style="width: 70%; height: 500px;">
@@ -114,7 +114,7 @@
                     <br/>
                     <c:if test="#{userController.selectProfile != userController.signedInUser}">
                         <p:commandButton icon="fas fa-plus" styleClass="rounded-button"
-                                         value="Create Review"
+                                         value="#{bundle.Create} #{bundle.Review}"
                                          actionListener="#{reviewController.prepareCreate()}"
                                          update=":CreateReviewDlg"
                                          oncomplete="PF('CreateReviewDialog').show()"

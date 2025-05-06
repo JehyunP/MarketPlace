@@ -56,7 +56,7 @@
                         *   Item Name   *
                         ********************
                         -->
-                        <p:column headerText="Name" sortBy="#{aItem.name}"
+                        <p:column headerText="#{bundle.Name}" sortBy="#{aItem.name}"
                                   filterBy="#{aItem.name}" filterMatchMode="contains"
                                   style="width: 100px; vertical-align: top">
                             <h:outputText value="#{aItem.name}" styleClass="scrollableTextBox"/>
@@ -76,7 +76,7 @@
                         *   seller rating   *
                         ********************
                         -->
-                        <p:column headerText="Seller Rating" sortBy="#{aItem.sellerRating}"
+                        <p:column headerText="#{bundle.SellerRating}" sortBy="#{aItem.sellerRating}"
                                   style="width: 50px; vertical-align: top">
                             <h:outputText value="#{aItem.sellerRating}★"/>
                         </p:column>
@@ -96,7 +96,7 @@
                         *   Price   *
                         ********************
                         -->
-                        <p:column headerText="Price" sortBy="#{aItem.price}"
+                        <p:column headerText="#{bundle.Price}" sortBy="#{aItem.price}"
                                   style="width: 50px; vertical-align: top"
                                   decimalPlaces="2" thousandSeparator=","
                                   symbol="$" symbolPosition="p">

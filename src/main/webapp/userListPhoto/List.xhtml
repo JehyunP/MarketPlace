@@ -16,7 +16,7 @@
 <ui:composition template="/template/siteTemplate.xhtml">
     <ui:define name="title">
         <!-- Set the page title -->
-        <h:outputText value="Listing's Photos"/>
+        <h:outputText value="#{bundle.Listing} #{bundle.Photos}"/>
     </ui:define>
 
     <!-- Create the content for this page below -->
@@ -67,10 +67,10 @@
 
                             <!--
                             ********************************
-                            *        FILE ID column        *
+                            *        Photo column        *
                             ********************************
                             -->
-                            <p:column headerText="Photo" style="width: 60px; text-align: center; vertical-align: top">
+                            <p:column headerText="#{bundle.Photos}" style="width: 60px; text-align: center; vertical-align: top">
                                 <div align="center">
                                     <img src="#{aPhoto.getFileUri()}" width="120px" alt="thumbnail photo"/>
                                 </div>
@@ -81,7 +81,7 @@
                             *        FILE NAME column      *
                             ********************************
                             -->
-                            <p:column sortBy="#{aPhoto.filename}" headerText="File Name" style="width:200px;vertical-align: top">
+                            <p:column sortBy="#{aPhoto.filename}" headerText="#{bundle.File} #{bundle.Name}" style="width:200px;vertical-align: top">
                                 <h:outputText value="#{listingPhotoController.cleanedFilenameForFileId(aPhoto.id)}"/>
                             </p:column>
 
@@ -90,7 +90,7 @@
                             *        USER ID column        *
                             ********************************
                             -->
-                            <p:column headerText="User Name" style="width:200px;vertical-align: top">
+                            <p:column headerText="#{bundle.Username}" style="width:200px;vertical-align: top">
                                 <h:outputText value="#{userController.signedInUser.firstName} #{userController.signedInUser.lastName}"/>
                             </p:column>
 
@@ -99,7 +99,7 @@
                             *       USER PHOTO column      *
                             ********************************
                             -->
-                            <p:column headerText="User Photo" style="width:60px;">
+                            <p:column headerText="#{bundle.ProfilePhoto}" style="width:60px;">
                                 <div align="center">
                                     <h:graphicImage class="smallProfilePhoto" value="#{userController.userPhoto()}"/>
                                 </div>
@@ -115,7 +115,7 @@
 <!--                                    <p:button id="uploadButton" value="Upload File" icon="fas fa-upload"-->
 <!--                                                     styleClass="rounded-button"-->
 <!--                                                     action="/parkVisitPhoto/UploadFile"/>-->
-                                    <p:button id="uploadButton" value="Upload File" icon="fas fa-upload"
+                                    <p:button id="uploadButton" value="#{bundle.Upload}" icon="fas fa-upload"
                                               styleClass="rounded-button"
                                               outcome="/userListPhoto/UploadFile"/>
                                     &nbsp;
@@ -124,7 +124,7 @@
                                     |     DOWNLOAD FILE Button     |
                                     ================================
                                     -->
-                                    <p:commandButton id="downloadButton" value="Download File" icon="fas fa-download"
+                                    <p:commandButton id="downloadButton" value="#{bundle.Download}" icon="fas fa-download"
                                                      styleClass="rounded-button"
                                                      ajax="false" disabled="#{empty listingPhotoController.selected}">
 
@@ -136,7 +136,7 @@
                                     |     DISPLAY FILE Button      |
                                     ================================
                                     -->
-                                    <p:commandButton id="displayButton" value="View File" icon="fas fa-file-alt"
+                                    <p:commandButton id="displayButton" value="#{bundle.View}" icon="fas fa-file-alt"
                                                      styleClass="rounded-button"
                                                      action="/userListPhoto/DisplayFile"
                                                      ajax="false" disabled="#{empty listingPhotoController.selected}"/>
@@ -151,7 +151,7 @@
                                     |      DELETE FILE Button      |
                                     ================================
                                     -->
-                                    <p:commandButton id="deleteButton" value="Delete File" icon="fas fa-trash-alt"
+                                    <p:commandButton id="deleteButton" value="#{bundle.Delete}" icon="fas fa-trash-alt"
                                                      styleClass="rounded-button"
                                                      actionListener="#{listingPhotoController.deleteSelectedListingPhoto()}"
                                                      update=":UserFileListForm" ajax="true"
@@ -164,10 +164,10 @@
                                     <p:confirmDialog id="confirmDialogBox" global="true" showEffect="fade"
                                                      hideEffect="fade" responsive="true" width="350">
                                         <div align="center">
-                                            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no"
+                                            <p:commandButton value="#{bundle.No}" type="button" styleClass="ui-confirmdialog-no"
                                                              icon="fas fa-window-close"/>
                                             &nbsp;
-                                            <p:commandButton value="Yes" type="button"
+                                            <p:commandButton value="#{bundle.Yes}" type="button"
                                                              class="ui-confirmdialog-yes ui-button-danger"
                                                              icon="fas fa-check-square"/>
                                         </div>

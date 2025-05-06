@@ -23,7 +23,7 @@
          <p:panel style="margin-bottom: 1em">
             <p:autoComplete id="mapMaxResults" maxResults="5" value="#{mapController.addressString}"
                             completeMethod="#{mapController.parseAddress}" scrollHeight="250"/>
-            <p:commandButton value="Search" action="#{mapController.searchNewLocation}"
+            <p:commandButton value="#{bundle.Search}" action="#{mapController.searchNewLocation}"
                              update="locationForm map" icon="fa-solid fa-search"
                              style="margin-left: 0.5em"/>
             <br/>
@@ -41,7 +41,7 @@
          <h:panelGroup>
             <div align="center">
                <br/><br/>
-               <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+               <p:commandButton value="#{bundle.Close}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                 onclick="PF('LocationDialog').hide()"/>
             </div>
          </h:panelGroup>

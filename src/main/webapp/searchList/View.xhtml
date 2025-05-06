@@ -40,7 +40,7 @@
                   <tbody>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Name:" for="name" />
+                        <p:outputLabel value="#{bundle.Name}:" for="name" />
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                         <h:outputText id="name" value="#{searchController.selected.itemName}" style="width:100%"/>
@@ -48,7 +48,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Description:" for="Description" />
+                        <p:outputLabel value="#{bundle.Description}:" for="Description" />
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                         <h:outputText id="Description" value="#{searchController.selected.description}" style="width:100%"/>
@@ -56,7 +56,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Keywords:" for="Keywords" />
+                        <p:outputLabel value="#{bundle.Keywords}:" for="Keywords" />
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                         <h:outputText id="Keywords" value="#{searchController.selected.keywords}" style="width:100%"/>
@@ -64,7 +64,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Brand:" for="brand" />
+                        <p:outputLabel value="#{bundle.Brand}:" for="brand" />
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace">
                         <h:outputText id="brand" value="#{searchController.selected.brand}"/>
@@ -72,7 +72,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Price:" class="fieldLabel"/>
+                        <p:outputLabel value="#{bundle.Price}:" class="fieldLabel"/>
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.price}" class="fieldValue" >
@@ -82,7 +82,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Date Listed:" />
+                        <p:outputLabel value="#{bundle.DateListed}:" />
                      </td>
                      <td align="left" valign="middle" bgcolor="oldlace" width="100%">
                         <!--
@@ -101,7 +101,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <p:outputLabel value="Is This Listing Public?"/>
+                        <p:outputLabel value="#{bundle.IsPublic}"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.public}"/>
@@ -110,7 +110,7 @@
 
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <h:outputText value="Address Line 1:"/>
+                        <h:outputText value="#{bundle.AddressLine1}:"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.address1}"/>
@@ -118,7 +118,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <h:outputText value="Address Line 2:"/>
+                        <h:outputText value="#{bundle.AddressLine2}:"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.address2}"/>
@@ -126,7 +126,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <h:outputText value="City:"/>
+                        <h:outputText value="#{bundle.City}:"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.city}"/>
@@ -134,7 +134,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <h:outputText value="State:"/>
+                        <h:outputText value="#{bundle.StateName}:"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.stateName}"/>
@@ -142,7 +142,7 @@
                   </tr>
                   <tr>
                      <td align="right" valign="middle" nowrap="nowrap" bgcolor="papayawhip">
-                        <h:outputText value="Zip Code"/>
+                        <h:outputText value="#{bundle.ZipCode}:"/>
                      </td>
                      <td align="left" valign="middle" nowrap="nowrap" bgcolor="oldlace">
                         <h:outputText value="#{searchController.selected.zipcode}"/>
@@ -156,7 +156,7 @@
          <h:panelGroup>
             <div align="center">
                <!-- CLOSE button -->
-               <p:commandButton value="Close" icon="fas fa-window-close" styleClass="ui-button-outlined"
+               <p:commandButton value="#{bundle.Close}" icon="fas fa-window-close" styleClass="ui-button-outlined"
                                 onclick="PF('SearchListViewDialog').hide()"/>
             </div>
          </h:panelGroup>

@@ -27,7 +27,7 @@
             <h:form id="listingForm" enctype="multipart/form-data">
                 <p:panel header="#{bundle.Create} #{bundle.Listing}" style="width: 100%; margin: auto;">
                     <p:panelGrid columns="2" columnClasses="leftCol,rightCol" style="width:100%">
-                        <p:panel header="Upload Images" style="height:100%;">
+                        <p:panel header="#{bundle.Upload} #{bundle.Photos}" style="height:100%;">
                             <p:fileUpload id="uploadAnyFile" listener="#{photoUploadController.handleFileUpload}"
                                           mode="advanced" multiple="true" dragDrop="true"
                                           update="growlInfoMessage, growlWarningMessage, growlErrorMessage, growlFatalMessage, uploadedImages">

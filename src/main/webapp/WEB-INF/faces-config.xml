@@ -12,6 +12,7 @@
         <!-- Setting default and supported languages: 'en' English, 'pt' Portuguese, 'tr' Turkish  -->
         <locale-config>
             <default-locale>en</default-locale>
+            <supported-locale>es</supported-locale>
             <supported-locale>pt</supported-locale>
             <supported-locale>tr</supported-locale>
             <supported-locale>ko</supported-locale>
