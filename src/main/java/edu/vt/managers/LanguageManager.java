@@ -37,12 +37,10 @@ public class LanguageManager implements Serializable {
         // See the list of languages supported by Java / Jakarta EE at
         // https://www.oracle.com/java/technologies/javase/jdk8-jre8-suported-locales.html
 
-        Locale portuguese = new Locale("pt");
-        Locale turkish = new Locale("tr");
+        Locale spanish = new Locale("es");
         Locale korean = new Locale("ko");
         languages.put( "English", Locale.ENGLISH );
-        languages.put( "Portuguese", portuguese);
-        languages.put( "Turkish", turkish);
+        languages.put("Spanish", spanish);
         languages.put("Korean", korean);
     }
 

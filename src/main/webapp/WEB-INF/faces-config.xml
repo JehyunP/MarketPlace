@@ -13,8 +13,6 @@
         <locale-config>
             <default-locale>en</default-locale>
             <supported-locale>es</supported-locale>
-            <supported-locale>pt</supported-locale>
-            <supported-locale>tr</supported-locale>
             <supported-locale>ko</supported-locale>
         </locale-config>
 
