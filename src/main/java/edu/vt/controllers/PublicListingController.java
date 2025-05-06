@@ -505,4 +505,17 @@ public class PublicListingController implements Serializable {
         searchItems = listingFacade.findListingsByDate(filterDateFirst, filterDateLast);
     }
 
+    public String goToSendOffer() {
+        Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+        User signedInUser = (User) sessionMap.get("user");
+
+        emailController.setEmailTo(selected.getUserId().getEmail());
+        emailController.setEmailSubject("New MarketPlace offer from " + signedInUser.getFirstName() + " " + signedInUser.getLastName() + " for " + selected.getItemName());
+        emailController.setEmailCc(signedInUser.getEmail());
+        emailController.setEmailBody("Hello I am interested in buying your " + selected.getItemName() + " please contact me at " + signedInUser.getEmail());
+
+        return "/publicList/SendOfferEmail?faces-redirect=true";
+    }
+
+
 }

@@ -5,7 +5,6 @@
 package edu.vt.controllers;
 
 import edu.vt.globals.Methods;
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
