@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  - Created by Osman Balci on 2025.4.1
-  - Copyright © 2025 Osman Balci. All rights reserved.
+  - Created by Osman Balci and Team 11 on 2025.4.21
+  - Copyright © 2025 Osman Balci and Team 11. All rights reserved.
   -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -98,7 +98,7 @@ siteTemplate for the entire site, achieving great maintainability.
                             <!-- Menu Options IF No User is Signed In -->
                             <c:if test="#{userController.userIsSignedIn() == false}">
                                 <p:menuitem value="#{bundle.SignIn}" outcome="/signIn/SignIn" icon="fas fa-sign-in-alt" />
-                                <p:menuitem value="#{bundle.SignOut}" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
+                                <p:menuitem value="#{bundle.CreateAccount}" outcome="/userAccount/CreateAccount" icon="fas fa-user-plus" />
                             </c:if>
 
 

@@ -1,6 +1,6 @@
 /*
- * Created by Andreas Paraskevopoulos on 2025.4.30
- * Copyright © 2025 Osman Balci. All rights reserved.
+ * Created by Osman Balci and Team 11 on 2025.2.7
+ * Copyright © 2025 Osman Balci and Team 11. All rights reserved.
  */
 
 package edu.vt.controllers;

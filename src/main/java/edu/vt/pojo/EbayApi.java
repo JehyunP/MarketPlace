@@ -1,6 +1,6 @@
 /*
- * Created by Walter Pereira Cruz on 2025.4.9
- * Copyright © 2025 Walter Pereira Cruz. All rights reserved.
+ * Created by Osman Balci and Team 11 on 2025.2.7
+ * Copyright © 2025 Osman Balci and Team 11. All rights reserved.
  */
 
 package edu.vt.pojo;
