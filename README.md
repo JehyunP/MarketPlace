@@ -27,6 +27,8 @@ Within MarketPlaceStorage create 2 directories called FileStorage and PhotoStora
 
 Copy defaultUserPhoto.png from another storage system into PhotoStorage
 
+Copy defaultListingPhoto.jpg from another storage system into FileStorage
+
 ### Start Wildfly and Enter JBoss CLI
 
 #### Mac:
@@ -75,6 +77,8 @@ cd ~/IdeaProjects
 
 git clone https://github.com/andreasparas1/MarketPlace-Team11.git
 ```
+
+Edit the URI and ABSOLUTE_PATH variables in Constants.java to the correct DocRoot and Uri
 
 ### Edit build.gradle
 Open the project and edit build.gradle file and replace the directory under flatDir with your own
